@@ -46,7 +46,8 @@ FROM base AS paur-builder
 COPY . /opt/config
 WORKDIR /opt/config
 
-ENV PAUR_DESTDIR=/bundle
+RUN mkdir /bundle
+ENV HOME=/bundle
 RUN mise trust \
     && mise install \
     && mise exec -- /opt/config/paur/paur up vcs/git fish mise nvim emacs xdg-dirs
