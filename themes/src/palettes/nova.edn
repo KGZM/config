@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Nova"
+    :metadata.theme/name "nova"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0d0f11"
+    :base1 "#1e272c"
+    :base2 "#212122"
+    :base3 "#2f3f48"
+    :base4 "#3c4c55"
+    :base5 "#556873"
+    :base6 "#6A7D89"
+    :base7 "#899BA6"
+    :base8 "#e6eef3"
+    :bg "#3c4c55"
+    :bg-alt "#44545d"
+    :blue "#83AFE5"
+    :cyan "#7FC1CA"
+    :dark-blue "#759DCE"
+    :dark-cyan "#659AA1"
+    :fg "#c5d4dd"
+    :fg-alt "#c5c8c6"
+    :green "#A8CE93"
+    :grey "#899BA6"
+    :magenta "#D18EC2"
+    :orange "#F2C38F"
+    :red "#DF8C8C"
+    :teal "#95BEBC"
+    :violet "#9A93E1"
+    :yellow "#DADA93"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :grey
+    :syntax/constant :cyan
+    :syntax/doc-comment "#94a4ae"
+    :syntax/function :blue
+    :syntax/keyword :violet
+    :syntax/method :blue
+    :syntax/number :cyan
+    :syntax/operator :green
+    :syntax/string :cyan
+    :syntax/type :green
+    :syntax/variable :red
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :cyan
+    :ui/border-inactive :base3
+    :ui/cursor-bg :cyan
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :cyan
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :cyan
+    :ui/line-number-fg "#6c808d"
+    :ui/link :cyan
+    :ui/match :orange
+    :ui/modeline-bg :base3
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :blue
+    :ui/modeline-fg-alt "#8e989d"
+    :ui/region :cyan
+    :ui/search-dim-bg "#58878d"
+    :ui/selection-bg :cyan
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :violet
+    :ui/warning :yellow
+  }

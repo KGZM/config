@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Feather Dark"
+    :metadata.theme/name "feather-dark"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0F0C13"
+    :base1 "#130F18"
+    :base2 "#16121C"
+    :base3 "#1E1826"
+    :base4 "#342942"
+    :base5 "#503F65"
+    :base6 "#6C5689"
+    :base7 "#9783b1"
+    :base8 "#D3CADE"
+    :bg "#251D2F"
+    :bg-alt "#1A1521"
+    :blue "#51afef"
+    :cyan "#7dcfff"
+    :dark-blue "#2257A0"
+    :dark-cyan "#5699AF"
+    :fg "#c4b8d3"
+    :fg-alt "#503F65"
+    :green "#98be65"
+    :grey "#342942"
+    :magenta "#7A619A"
+    :orange "#da8548"
+    :red "#ff6c6b"
+    :teal "#1abc9c"
+    :violet "#9783b1"
+    :yellow "#ECBE7B"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :magenta
+    :syntax/comment :fg-alt
+    :syntax/constant :orange
+    :syntax/doc-comment "#7b6f8b"
+    :syntax/function :blue
+    :syntax/keyword :violet
+    :syntax/method :cyan
+    :syntax/number :orange
+    :syntax/operator :teal
+    :syntax/string :green
+    :syntax/type :teal
+    :syntax/variable "#b1e2ff"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :violet
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :violet
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :violet
+    :ui/line-number-fg :fg-alt
+    :ui/link :violet
+    :ui/match :orange
+    :ui/modeline-bg "#17121d"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :fg-alt
+    :ui/region "#3c3842"
+    :ui/search-dim-bg "#695b7b"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

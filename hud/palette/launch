@@ -1,0 +1,18 @@
+#!/bin/sh
+# hud-palette-launch — invoke the scroll command palette
+# Captures focused container before palette steals focus, restores after selection.
+prev_focus=$(scrollmsg -t get_focused | jq -r .id)
+
+export SCROLL_PALETTE_OUTPUT=$(mktemp /tmp/hud-palette.XXXXXX)
+
+kitty +kitten panel --edge=bottom --lines=10 --layer=overlay --focus-policy=exclusive --override-exclusive-zone -- hud-palette
+
+cmd=$(cat "$SCROLL_PALETTE_OUTPUT" 2>/dev/null)
+rm -f "$SCROLL_PALETTE_OUTPUT"
+
+[ -z "$cmd" ] && exit 0
+
+[ -n "$prev_focus" ] && [ "$prev_focus" != "null" ] &&
+  scrollmsg "[con_id=$prev_focus] focus"
+
+scrollmsg "$cmd"

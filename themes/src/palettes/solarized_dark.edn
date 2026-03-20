@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Solarized Dark"
+    :metadata.theme/name "solarized-dark"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#073642"
+    :base1 "#03282F"
+    :base2 "#00212C"
+    :base3 "#13383C"
+    :base4 "#56697A"
+    :base5 "#405A61"
+    :base6 "#96A7A9"
+    :base7 "#788484"
+    :base8 "#626C6C"
+    :bg "#002b36"
+    :bg-alt "#00212B"
+    :blue "#268bd2"
+    :cyan "#2aa198"
+    :dark-blue "#3F88AD"
+    :dark-cyan "#204052"
+    :fg "#839496"
+    :fg-alt "#657b83"
+    :green "#859900"
+    :grey "#56697A"
+    :magenta "#d33682"
+    :orange "#cb4b16"
+    :red "#dc322f"
+    :teal "#35a69c"
+    :violet "#6c71c4"
+    :yellow "#b58900"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :base5
+    :syntax/constant :magenta
+    :syntax/doc-comment :teal
+    :syntax/function :blue
+    :syntax/keyword :green
+    :syntax/method :cyan
+    :syntax/number :magenta
+    :syntax/operator :orange
+    :syntax/string :cyan
+    :syntax/type :yellow
+    :syntax/variable :violet
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#002630"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base0
+    :ui/search-dim-bg "#1a6193"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :yellow
+    :ui/warning :yellow
+  }

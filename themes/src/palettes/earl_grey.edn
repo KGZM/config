@@ -1,0 +1,82 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Earl Grey"
+    :metadata.theme/name "earl-grey"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#fcfbf9"
+    :base1 "#DDDBD8"
+    :base2 "#CDCBC7"
+    :base3 "#BEBBB6"
+    :base4 "#AEABA6"
+    :base5 "#9E9A95"
+    :base6 "#8F8A84"
+    :base7 "#7F7A73"
+    :base8 "#4C4741"
+    :bg "#FCFBF9"
+    :bg-alt "#F7F3EE"
+    :blue "#556995"
+    :cyan "#477A7B"
+    :dark-blue "#556995"
+    :dark-cyan "#477A7B"
+    :fg "#605A52"
+    :fg-alt "#7F7A73"
+    :green "#747B4D"
+    :grey "#9E9A95"
+    :magenta "#83577D"
+    :orange "#886A44"
+    :red "#8F5652"
+    :teal "#477A7B"
+    :violet "#83577D"
+    :yellow "#886A44"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-magenta :magenta
+    :terminal/bright-yellow :orange
+    :terminal/cyan :teal
+    :terminal/yellow :orange
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :fg
+    :syntax/comment :grey
+    :syntax/constant :teal
+    :syntax/doc-comment :grey
+    :syntax/function :fg
+    :syntax/keyword :magenta
+    :syntax/method :fg
+    :syntax/number :teal
+    :syntax/operator :fg
+    :syntax/string :green
+    :syntax/type :fg
+    :syntax/variable :blue
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#CCB9C7"
+    :ui/border-inactive :base3
+    :ui/cursor-bg "#7686A9"
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg "#7686A9"
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base6
+    :ui/line-number-fg :base4
+    :ui/link "#7686A9"
+    :ui/match :orange
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive "#ECEBE8"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :grey
+    :ui/region "#F4EAEE"
+    :ui/search-dim-bg "#ECD9E2"
+    :ui/selection-bg "#CCB9C7"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#8F956F"
+    :ui/vc-deleted "#A57773"
+    :ui/vc-modified "#9F8768"
+    :ui/warning :orange
+  }

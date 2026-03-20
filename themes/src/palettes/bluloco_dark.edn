@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Bluloco Dark"
+    :metadata.theme/name "bluloco-dark"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1e222a"
+    :base1 "#2E333C"
+    :base2 "#404450"
+    :base3 "#494e57"
+    :base4 "#595e68"
+    :base5 "#7a808b"
+    :base6 "#8a919c"
+    :base7 "#9ba1ae"
+    :base8 "#b5bbc9"
+    :bg "#282c34"
+    :bg-alt "#23252A"
+    :blue "#10b1fe"
+    :cyan "#78F8FF"
+    :dark-blue "#3691ff"
+    :dark-cyan "#4d9ea3"
+    :fg "#abb2bf"
+    :fg-alt "#7a808b"
+    :green "#3fc56b"
+    :grey "#636d83"
+    :magenta "#ff78f8"
+    :orange "#ff936a"
+    :red "#ff6480"
+    :teal "#8bcdef"
+    :violet "#9f7efe"
+    :yellow "#f9c859"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :green
+    :syntax/comment :fg-alt
+    :syntax/constant :violet
+    :syntax/doc-comment :yellow
+    :syntax/function :green
+    :syntax/keyword :blue
+    :syntax/method :green
+    :syntax/number :magenta
+    :syntax/operator "#7a82da"
+    :syntax/string :yellow
+    :syntax/type :red
+    :syntax/variable :teal
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :fg-alt
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#1f2125"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :fg-alt
+    :ui/region "#444549"
+    :ui/search-dim-bg "#0b7bb1"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Tokyo Night"
+    :metadata.theme/name "tokyo-night"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#414868"
+    :base1 "#51587a"
+    :base2 "#61698b"
+    :base3 "#71799d"
+    :base4 "#8189af"
+    :base5 "#9099c0"
+    :base6 "#a0aad2"
+    :base7 "#b0bae3"
+    :base8 "#c0caf5"
+    :bg "#1a1b26"
+    :bg-alt "#13141c"
+    :blue "#7aa2f7"
+    :cyan "#b4f9f8"
+    :dark-blue "#565f89"
+    :dark-cyan "#7dcfff"
+    :fg "#a9b1d6"
+    :fg-alt "#c0caf5"
+    :green "#73daca"
+    :grey "#8189af"
+    :magenta "#bb9af7"
+    :orange "#ff9e64"
+    :red "#f7768e"
+    :teal "#2ac3de"
+    :violet "#9aa5ce"
+    :yellow "#e0af68"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg-alt
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :red
+    :syntax/comment :base1
+    :syntax/constant :orange
+    :syntax/doc-comment "#7c819b"
+    :syntax/function :blue
+    :syntax/keyword :magenta
+    :syntax/method :blue
+    :syntax/number :orange
+    :syntax/operator :dark-cyan
+    :syntax/string "#9ece6a"
+    :syntax/type :fg-alt
+    :syntax/variable :fg-alt
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base0
+    :ui/border-inactive :base3
+    :ui/cursor-bg :cyan
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :cyan
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg-alt
+    :ui/line-number-fg :base1
+    :ui/link :cyan
+    :ui/match :orange
+    :ui/modeline-bg "#161620"
+    :ui/modeline-bg-inactive "#171822"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base0
+    :ui/search-dim-bg "#7eaead"
+    :ui/selection-bg :base0
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

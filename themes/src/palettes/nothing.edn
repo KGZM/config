@@ -1,0 +1,99 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Nothing Aesthetic - Dark Grayscale"
+    :metadata.theme/name "nothing"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0  "#000000"
+    :base1  "#101010"
+    :base2  "#202020"
+    :base3  "#303030"
+    :base4  "#404040"
+    :base5  "#606060"
+    :base6  "#808080"
+    :base7  "#A0A0A0"
+    :base8  "#C0C0C0"
+    :base9  "#E0E0E0"
+    :base10 "#FFFFFF"
+
+    :bg      :base0
+    :bg-alt  :base1
+    :fg      :base10
+    :fg-alt  :base7
+
+    :grey    :base6
+    :red     :base8
+    :orange  :base8
+    :yellow  :base8
+    :green   :base8
+    :blue    :base8
+    :magenta :base8
+    :violet  :base8
+    :cyan    :base8
+    :teal    :base8
+    :dark-blue :base3
+    :dark-cyan :base4
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/black         :bg
+    :terminal/red           :base6
+    :terminal/green         :base7
+    :terminal/yellow        :base8
+    :terminal/blue          :base9
+    :terminal/magenta       :base8
+    :terminal/cyan          :base7
+    :terminal/white         :fg
+
+    :terminal/bright-black   :base5
+    :terminal/bright-red     :base7
+    :terminal/bright-green   :base8
+    :terminal/bright-yellow  :base9
+    :terminal/bright-blue    :base10
+    :terminal/bright-magenta :base9
+    :terminal/bright-cyan    :base8
+    :terminal/bright-white   :base10
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin   :base9
+    :syntax/comment   :base5
+    :syntax/constant  :base8
+    :syntax/doc-comment :base5
+    :syntax/function  :base10
+    :syntax/keyword   :base10
+    :syntax/method    :base10
+    :syntax/number    :base8
+    :syntax/operator  :base9
+    :syntax/string    :base7
+    :syntax/type      :base10
+    :syntax/variable  :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg                   :bg
+    :ui/bg-alt               :bg-alt
+    :ui/border-focus         :base6
+    :ui/border-inactive      :base2
+    :ui/cursor-bg            :base10
+    :ui/cursor-fg            :bg
+    :ui/error                :base6
+    :ui/fg                   :fg
+    :ui/highlight            :base2
+    :ui/isearch-bg           :base8
+    :ui/isearch-fg           :bg
+    :ui/line-number-current-fg :base10
+    :ui/line-number-fg       :base3
+    :ui/link                 :base9
+    :ui/match                :base10
+    :ui/modeline-bg          :base1
+    :ui/modeline-bg-inactive :base0
+    :ui/modeline-fg          :fg
+    :ui/modeline-fg-alt      :base5
+    :ui/region               :base3
+    :ui/search-dim-bg        :base3
+    :ui/selection-bg         :base3
+    :ui/selection-fg         :base10
+    :ui/success              :base8
+    :ui/vc-added             :base7
+    :ui/vc-deleted           :base4
+    :ui/vc-modified          :base6
+    :ui/warning              :base7
+}

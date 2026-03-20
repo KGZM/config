@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Octopus — global domination from the deep"
+    :metadata.theme/name "octopus"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#07090F"
+    :base1 "#0A0D18"
+    :base2 "#0F1422"
+    :base3 "#18202F"
+    :base4 "#1E2C42"
+    :base5 "#2A3F5E"
+    :base6 "#3F5E7E"
+    :base7 "#7090B0"
+    :base8 "#B0C4DC"
+    :bg "#09090F"
+    :bg-alt "#0D1020"
+    :blue "#4478C8"
+    :cyan "#2EC4A8"
+    :dark-blue "#182458"
+    :dark-cyan "#164844"
+    :fg "#B8C8DE"
+    :fg-alt "#6070A0"
+    :green "#20A860"
+    :grey "#304058"
+    :magenta "#C040C8"
+    :orange "#C06820"
+    :red "#E03050"
+    :teal "#208070"
+    :violet "#7C5CE8"
+    :yellow "#C89828"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :magenta
+    :syntax/comment "#405878"
+    :syntax/constant :blue
+    :syntax/doc-comment "#5070A0"
+    :syntax/function :violet
+    :syntax/keyword :violet
+    :syntax/method :cyan
+    :syntax/number :orange
+    :syntax/operator :violet
+    :syntax/string :teal
+    :syntax/type :cyan
+    :syntax/variable "#98AACC"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :violet
+    :ui/border-inactive :base3
+    :ui/cursor-bg :violet
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :cyan
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg :grey
+    :ui/link :cyan
+    :ui/match :magenta
+    :ui/modeline-bg "#12152A"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base6
+    :ui/region "#1C2A4A"
+    :ui/search-dim-bg "#164040"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

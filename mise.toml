@@ -1,0 +1,22 @@
+[env]
+_.path        = ["{{config_root}}/paur"]
+THEME         = "one"
+
+[tools]
+usage = "latest"
+babashka = "latest"
+
+
+[tasks.test]
+usage = 'flag "-v --verbose" help="show full podman build output"'
+run = """
+#!/usr/bin/env fish
+if test "$usage_verbose" = true
+    podman build --target paur-test -t paur-test .
+else
+    set out (podman build -q --target paur-test -t paur-test . 2>&1)
+    or begin; echo "podman build failed:"; echo $out; exit 1; end
+    echo "podman build ok"
+end
+podman run --rm -v $PWD:/repo:z paur-test
+"""

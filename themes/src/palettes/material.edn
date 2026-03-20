@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Material"
+    :metadata.theme/name "material"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#171F24"
+    :base1 "#1C262B"
+    :base2 "#222D32"
+    :base3 "#171F24"
+    :base4 "#314048"
+    :base5 "#37474F"
+    :base6 "#556369"
+    :base7 "#737E84"
+    :base8 "#9BA3A7"
+    :bg "#263238"
+    :bg-alt "#1C262B"
+    :blue "#82aaff"
+    :cyan "#89DDFF"
+    :dark-blue "#7986E7"
+    :dark-cyan "#80cbc4"
+    :fg "#EEFFFF"
+    :fg-alt "#BFC7D5"
+    :green "#c3e88d"
+    :grey "#37474F"
+    :magenta "#c792ea"
+    :orange "#f78c6c"
+    :red "#ff5370"
+    :teal "#44b9b1"
+    :violet "#bb80b3"
+    :yellow "#ffcb6b"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :base6
+    :syntax/constant :orange
+    :syntax/doc-comment :base6
+    :syntax/function :blue
+    :syntax/keyword :cyan
+    :syntax/method :blue
+    :syntax/number :orange
+    :syntax/operator :cyan
+    :syntax/string :green
+    :syntax/type :magenta
+    :syntax/variable :yellow
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base4
+    :ui/border-inactive :base3
+    :ui/cursor-bg :magenta
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :magenta
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link :magenta
+    :ui/match :orange
+    :ui/modeline-bg :base2
+    :ui/modeline-bg-inactive "#253137"
+    :ui/modeline-fg :base8
+    :ui/modeline-fg-alt :base6
+    :ui/region :base3
+    :ui/search-dim-bg :base4
+    :ui/selection-bg :base4
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :blue
+    :ui/warning :yellow
+  }

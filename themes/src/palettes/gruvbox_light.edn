@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Gruvbox Light"
+    :metadata.theme/name "gruvbox-light"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#f0f0f0"
+    :base1 "#ebdbb2"
+    :base2 "#d5c4a1"
+    :base3 "#bdae93"
+    :base4 "#a89984"
+    :base5 "#504945"
+    :base6 "#3c3836"
+    :base7 "#282828"
+    :base8 "#1d2021"
+    :bg "#fbf1c7"
+    :bg-alt "#f2e5bc"
+    :blue "#076678"
+    :cyan "#427b58"
+    :dark-blue "#2b3c44"
+    :dark-cyan "#36473a"
+    :fg "#282828"
+    :fg-alt "#1c1c1c"
+    :green "#79740e"
+    :grey "#928374"
+    :magenta "#b16286"
+    :orange "#af3a03"
+    :red "#9d0006"
+    :teal "#4db5bd"
+    :violet "#8f3f71"
+    :yellow "#b57614"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base4
+    :syntax/constant :violet
+    :syntax/doc-comment :green
+    :syntax/function :yellow
+    :syntax/keyword :red
+    :syntax/method :cyan
+    :syntax/number :violet
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :violet
+    :syntax/variable :blue
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base3
+    :ui/border-inactive :base3
+    :ui/cursor-bg :base4
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :orange
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :orange
+    :ui/line-number-fg :base4
+    :ui/link :base4
+    :ui/match :orange
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive "#e1d8b3"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt "#a38780"
+    :ui/region "#d9cea9"
+    :ui/search-dim-bg :base2
+    :ui/selection-bg :base3
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :orange
+  }

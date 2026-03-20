@@ -1,0 +1,7 @@
+#!/bin/sh
+# hud-wk-launch — invoke the persistent which-key kitty panel
+# Execs into kitty so systemd tracks kitty as the main process.
+exec kitty +kitten panel \
+    -o allow_remote_control=yes \
+    --edge=bottom --lines=1 --layer=overlay --override-exclusive-zone \
+    -- hud-wk

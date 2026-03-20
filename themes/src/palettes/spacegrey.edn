@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Spacegrey"
+    :metadata.theme/name "spacegrey"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1B2229"
+    :base1 "#1c1f24"
+    :base2 "#202328"
+    :base3 "#2F3237"
+    :base4 "#4f5b66"
+    :base5 "#65737E"
+    :base6 "#73797e"
+    :base7 "#9ca0a4"
+    :base8 "#DFDFDF"
+    :bg "#2b303b"
+    :bg-alt "#232830"
+    :blue "#8FA1B3"
+    :cyan "#46D9FF"
+    :dark-blue "#2257A0"
+    :dark-cyan "#5699AF"
+    :fg "#c0c5ce"
+    :fg-alt "#c0c5ce"
+    :green "#A3BE8C"
+    :grey "#4f5b66"
+    :magenta "#c678dd"
+    :orange "#D08770"
+    :red "#BF616A"
+    :teal "#4db5bd"
+    :violet "#b48ead"
+    :yellow "#ECBE7B"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base5
+    :syntax/constant :orange
+    :syntax/doc-comment "#8b969e"
+    :syntax/function :blue
+    :syntax/keyword :violet
+    :syntax/method :blue
+    :syntax/number :orange
+    :syntax/operator :fg
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable :red
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :grey
+    :ui/border-inactive :base3
+    :ui/cursor-bg :orange
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :orange
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link :orange
+    :ui/match :orange
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive "#21262d"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt "#636574"
+    :ui/region :grey
+    :ui/search-dim-bg "#915e4e"
+    :ui/selection-bg :grey
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "City Lights"
+    :metadata.theme/name "city-lights"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#10151C"
+    :base1 "#171D22"
+    :base2 "#20282F"
+    :base3 "#28323B"
+    :base4 "#384551"
+    :base5 "#56697A"
+    :base6 "#688094"
+    :base7 "#7FA0B7"
+    :base8 "#9CAABB"
+    :bg "#1D252C"
+    :bg-alt "#181E24"
+    :blue "#5EC4FF"
+    :cyan "#70E1E8"
+    :dark-blue "#718CA1"
+    :dark-cyan "#008B94"
+    :fg "#A0B3C5"
+    :fg-alt "#728CA0"
+    :green "#8BD49C"
+    :grey "#41505E"
+    :magenta "#E27E8D"
+    :orange "#D98E48"
+    :red "#D95468"
+    :teal "#33CED8"
+    :violet "#B62D65"
+    :yellow "#EBBF83"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :grey
+    :syntax/constant :magenta
+    :syntax/doc-comment "#707b86"
+    :syntax/function :teal
+    :syntax/keyword :blue
+    :syntax/method :cyan
+    :syntax/number :magenta
+    :syntax/operator :blue
+    :syntax/string "#539AFC"
+    :syntax/type :yellow
+    :syntax/variable :dark-blue
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base4
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#181f25"
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base3
+    :ui/search-dim-bg "#4189b2"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

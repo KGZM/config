@@ -1,0 +1,12 @@
+[Unit]
+Description=hud which-key overlay
+PartOf=scroll.service
+After=scroll.service
+
+[Service]
+ExecStart=%h/.local/bin/hud-wk-launch
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=scroll.service

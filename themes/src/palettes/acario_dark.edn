@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Acario Dark"
+    :metadata.theme/name "acario-dark"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0F1019"
+    :base1 "#121212"
+    :base2 "#1E1E33"
+    :base3 "#464A56"
+    :base4 "#585C6C"
+    :base5 "#767676"
+    :base6 "#959EA5"
+    :base7 "#B2B2B2"
+    :base8 "#D0D0D0"
+    :bg "#0D0E16"
+    :bg-alt "#040408"
+    :blue "#3679D8"
+    :cyan "#36D8BD"
+    :dark-blue "#0C213E"
+    :dark-cyan "#092D27"
+    :fg "#CEDBE5"
+    :fg-alt "#E5F4FF"
+    :green "#79D836"
+    :grey "#767676"
+    :magenta "#8041D8"
+    :orange "#D85F00"
+    :red "#D83441"
+    :teal "#2D9574"
+    :violet "#AB11D8"
+    :yellow "#D8B941"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :grey
+    :syntax/constant :magenta
+    :syntax/doc-comment "#9ae168"
+    :syntax/function :yellow
+    :syntax/keyword :red
+    :syntax/method :cyan
+    :syntax/number :orange
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :blue
+    :syntax/variable "#86e7d7"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :orange
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :orange
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :orange
+    :ui/line-number-fg :base4
+    :ui/link :orange
+    :ui/match :orange
+    :ui/modeline-bg :base3
+    :ui/modeline-bg-inactive "#030306"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base7
+    :ui/region :base2
+    :ui/search-dim-bg "#974200"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :yellow
+    :ui/warning :orange
+  }

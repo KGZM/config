@@ -1,0 +1,81 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Old Hope"
+    :metadata.theme/name "old-hope"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1B2229"
+    :base1 "#1c1f24"
+    :base2 "#202328"
+    :base3 "#23272e"
+    :base4 "#3f444a"
+    :base5 "#5B6268"
+    :base6 "#686b78"
+    :base7 "#9ca0a4"
+    :base8 "#DFDFDF"
+    :bg "#1c1d20"
+    :bg-alt "#151619"
+    :blue "#4fb3d8"
+    :cyan "#4fb3d8"
+    :dark-blue "#5689f0"
+    :dark-cyan "#4fb3d8"
+    :fg "#cbccd1"
+    :fg-alt "#5B6268"
+    :green "#78bd65"
+    :grey "#3f444a"
+    :magenta "#b978ab"
+    :orange "#ee7b29"
+    :red "#ea3d54"
+    :teal "#78bd65"
+    :violet "#b978ab"
+    :yellow "#fedd38"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-cyan :green
+    :terminal/bright-magenta :magenta
+    :terminal/cyan :blue
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :yellow
+    :syntax/comment :fg-alt
+    :syntax/constant :orange
+    :syntax/doc-comment "#7bc5e1"
+    :syntax/function :yellow
+    :syntax/keyword :red
+    :syntax/method :yellow
+    :syntax/number :orange
+    :syntax/operator :green
+    :syntax/string :blue
+    :syntax/type :orange
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :red
+    :ui/border-inactive :base3
+    :ui/cursor-bg :yellow
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :yellow
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link :yellow
+    :ui/match :orange
+    :ui/modeline-bg "#0d0e10"
+    :ui/modeline-bg-inactive "#1b1c1f"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :fg-alt
+    :ui/region "#38383b"
+    :ui/search-dim-bg "#b19a27"
+    :ui/selection-bg :red
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

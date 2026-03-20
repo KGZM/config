@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Scroll (systemd)
+Comment=Scroll compositor with systemd session integration
+Exec=scroll-session
+Type=Application
+DesktopNames=scroll;wlroots

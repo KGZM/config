@@ -1,0 +1,8 @@
+XDG_DESKTOP_DIR="$HOME/junk/xdg/desktop"
+XDG_DOWNLOAD_DIR="$HOME/junk/xdg/downloads"
+XDG_TEMPLATES_DIR="$HOME/junk/xdg/templates"
+XDG_PUBLICSHARE_DIR="$HOME/junk/xdg/public"
+XDG_DOCUMENTS_DIR="$HOME/junk/xdg/documents"
+XDG_MUSIC_DIR="$HOME/junk/xdg/music"
+XDG_PICTURES_DIR="$HOME/junk/xdg/pictures"
+XDG_VIDEOS_DIR="$HOME/junk/xdg/videos"

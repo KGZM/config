@@ -1,0 +1,83 @@
+# syntax=docker/dockerfile:1
+# wm-beef build environment
+# Builds River WM + tinyrwm (C and Janet) on Fedora 43.
+#
+# Constraints:
+#   - River requires Zig (exact minor version — check build.zig.zon)
+#   - janet-wayland requires libwayland git main (not a stable release)
+#   - wlroots 0.19 required
+#
+# Usage:
+#   podman build -t wm-beef .
+#   podman run --rm -v $(pwd)/..:/repo:z wm-beef
+
+FROM registry.fedoraproject.org/fedora:43
+
+# ── System build deps ────────────────────────────────────────────────────────
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+        git curl tar xz \
+        meson ninja-build cmake pkg-config \
+        gcc gcc-c++ \
+        wayland-protocols-devel \
+        libxkbcommon-devel \
+        libevdev-devel \
+        libinput-devel \
+        pixman-devel \
+        libdrm-devel \
+        mesa-libEGL-devel \
+        mesa-libgbm-devel \
+        libseat-devel \
+        scdoc \
+        hwdata \
+        python3 \
+    && dnf clean all
+
+# ── libwayland from git main ─────────────────────────────────────────────────
+# janet-wayland requires the main branch, not a stable release.
+
+RUN git clone --depth 1 https://gitlab.freedesktop.org/wayland/wayland.git /build/wayland \
+    && cd /build/wayland \
+    && meson setup build -Ddocumentation=false -Dtests=false \
+    && ninja -C build install \
+    && ldconfig \
+    && rm -rf /build/wayland
+
+# ── wlroots 0.19 ─────────────────────────────────────────────────────────────
+# Build from source to ensure we get exactly 0.19.
+# River's build.zig.zon pins the version.
+
+RUN git clone --depth 1 --branch 0.19.0 https://gitlab.freedesktop.org/wlroots/wlroots.git /build/wlroots \
+    && cd /build/wlroots \
+    && meson setup build \
+    && ninja -C build install \
+    && ldconfig \
+    && rm -rf /build/wlroots
+
+# ── Zig ──────────────────────────────────────────────────────────────────────
+# River tracks a specific Zig minor version — check river/build.zig.zon for
+# the current required version. Update ZIG_VERSION accordingly.
+# Download from https://ziglang.org/download/
+
+ARG ZIG_VERSION=0.14.0
+RUN curl -sL "https://ziglang.org/download/${ZIG_VERSION}/zig-linux-x86_64-${ZIG_VERSION}.tar.xz" \
+        -o /tmp/zig.tar.xz \
+    && tar -xJf /tmp/zig.tar.xz -C /usr/local \
+    && ln -s /usr/local/zig-linux-x86_64-${ZIG_VERSION}/zig /usr/local/bin/zig \
+    && rm /tmp/zig.tar.xz
+
+# ── Janet ────────────────────────────────────────────────────────────────────
+# Build Janet from source for use inside the container.
+# The host uses mise-managed Janet; this is the container's own copy.
+
+ARG JANET_VERSION=1.36.0
+RUN git clone --depth 1 --branch v${JANET_VERSION} https://github.com/janet-lang/janet.git /build/janet \
+    && cd /build/janet \
+    && make -j$(nproc) \
+    && make install \
+    && rm -rf /build/janet
+
+# jpm is bundled with Janet; verify it's available
+RUN janet -e "(print :ok)"
+
+WORKDIR /repo

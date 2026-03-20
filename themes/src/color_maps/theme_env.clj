@@ -1,0 +1,45 @@
+(ns color-maps.theme-env)
+
+(def color-map
+  {:theme-env/THEME_NAME              :metadata.theme/name
+   :theme-env/THEME_BG                :ui/bg
+   :theme-env/THEME_FG                :ui/fg
+   :theme-env/THEME_BG_ALT            :ui/bg-alt
+   :theme-env/THEME_FG_ALT            :ui/fg-alt
+   :theme-env/THEME_KEYWORD           :syntax/keyword
+   :theme-env/THEME_BUILTIN           :syntax/builtin
+   :theme-env/THEME_FUNCTION          :syntax/function
+   :theme-env/THEME_METHOD            :syntax/method
+   :theme-env/THEME_TYPE              :syntax/type
+   :theme-env/THEME_STRING            :syntax/string
+   :theme-env/THEME_NUMBER            :syntax/number
+   :theme-env/THEME_CONSTANT          :syntax/constant
+   :theme-env/THEME_OPERATOR          :syntax/operator
+   :theme-env/THEME_VARIABLE          :syntax/variable
+   :theme-env/THEME_COMMENT           :syntax/comment
+   :theme-env/THEME_DOC_COMMENT       :syntax/doc-comment
+   :theme-env/THEME_REGION            :ui/region
+   :theme-env/THEME_SELECTION_BG      :ui/selection-bg
+   :theme-env/THEME_SELECTION_FG      :ui/selection-fg
+   :theme-env/THEME_HIGHLIGHT         :ui/highlight
+   :theme-env/THEME_CURSOR_BG         :ui/cursor-bg
+   :theme-env/THEME_CURSOR_FG         :ui/cursor-fg
+   :theme-env/THEME_BORDER_FOCUS      :ui/border-focus
+   :theme-env/THEME_BORDER_INACTIVE   :ui/border-inactive
+   :theme-env/THEME_ISEARCH_FG        :ui/isearch-fg
+   :theme-env/THEME_ISEARCH_BG        :ui/isearch-bg
+   :theme-env/THEME_SEARCH_DIM_BG     :ui/search-dim-bg
+   :theme-env/THEME_LINE_NUMBER_FG    :ui/line-number-fg
+   :theme-env/THEME_LINE_NUMBER_CUR   :ui/line-number-current-fg
+   :theme-env/THEME_LINK              :ui/link
+   :theme-env/THEME_MODELINE_FG       :ui/modeline-fg
+   :theme-env/THEME_MODELINE_BG       :ui/modeline-bg
+   :theme-env/THEME_MODELINE_FG_ALT   :ui/modeline-fg-alt
+   :theme-env/THEME_MODELINE_BG_INACT :ui/modeline-bg-inactive
+   :theme-env/THEME_ERROR             :ui/error
+   :theme-env/THEME_WARNING           :ui/warning
+   :theme-env/THEME_SUCCESS           :ui/success
+   :theme-env/THEME_MATCH             :ui/match
+   :theme-env/THEME_VC_ADDED          :ui/vc-added
+   :theme-env/THEME_VC_MODIFIED       :ui/vc-modified
+   :theme-env/THEME_VC_DELETED        :ui/vc-deleted})

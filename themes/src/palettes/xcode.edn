@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Xcode"
+    :metadata.theme/name "xcode"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0d0d0d"
+    :base1 "#1b1b1b"
+    :base2 "#212122"
+    :base3 "#292b2b"
+    :base4 "#3f4040"
+    :base5 "#5c5e5e"
+    :base6 "#757878"
+    :base7 "#969896"
+    :base8 "#ffffff"
+    :bg "#292A30"
+    :bg-alt "#252629"
+    :blue "#5DD8FF"
+    :cyan "#8abeb7"
+    :dark-blue "#41A1C0"
+    :dark-cyan "#52726d"
+    :fg "#FFFFFF"
+    :fg-alt "#999999"
+    :green "#67B7A4"
+    :grey "#6C7986"
+    :magenta "#D0A8FF"
+    :orange "#FD8F3F"
+    :red "#FC6A5D"
+    :teal "#59B0CF"
+    :violet "#A167E6"
+    :yellow "#D0BF68"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin "#9EF1DD"
+    :syntax/comment :grey
+    :syntax/constant :violet
+    :syntax/doc-comment "#808b96"
+    :syntax/function :magenta
+    :syntax/keyword "#FC5FA3"
+    :syntax/method :dark-blue
+    :syntax/number :yellow
+    :syntax/operator :orange
+    :syntax/string :red
+    :syntax/type :blue
+    :syntax/variable :dark-blue
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#3e3f44"
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :orange
+    :ui/line-number-fg :base4
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#191a1c"
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :grey
+    :ui/region "#3e3f44"
+    :ui/search-dim-bg "#4197b2"
+    :ui/selection-bg "#3e3f44"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :fg-alt
+    :ui/warning :yellow
+  }

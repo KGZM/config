@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Molokai"
+    :metadata.theme/name "molokai"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1B2229"
+    :base1 "#151617"
+    :base2 "#1d1f20"
+    :base3 "#2d2e2e"
+    :base4 "#4e4e4e"
+    :base5 "#555556"
+    :base6 "#767679"
+    :base7 "#cfc0c5"
+    :base8 "#ffffff"
+    :bg "#1c1e1f"
+    :bg-alt "#222323"
+    :blue "#268bd2"
+    :cyan "#66d9ef"
+    :dark-blue "#727280"
+    :dark-cyan "#8fa1b3"
+    :fg "#d6d6d4"
+    :fg-alt "#556172"
+    :green "#b6e63e"
+    :grey "#525254"
+    :magenta "#fb2874"
+    :orange "#fd971f"
+    :red "#e74c3c"
+    :teal "#b6e63e"
+    :violet "#9c91e4"
+    :yellow "#e2c770"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-cyan :green
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base5
+    :syntax/constant :orange
+    :syntax/doc-comment "#7f7f80"
+    :syntax/function :green
+    :syntax/keyword :magenta
+    :syntax/method :cyan
+    :syntax/number :violet
+    :syntax/operator :violet
+    :syntax/string :yellow
+    :syntax/type :cyan
+    :syntax/variable :orange
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base5
+    :ui/border-inactive :base3
+    :ui/cursor-bg :orange
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :green
+    :ui/isearch-fg :base0
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg :base5
+    :ui/link :orange
+    :ui/match :orange
+    :ui/modeline-bg :base3
+    :ui/modeline-bg-inactive "#171819"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base4
+    :ui/region :base4
+    :ui/search-dim-bg :violet
+    :ui/selection-bg :base5
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#9ac334"
+    :ui/vc-deleted :red
+    :ui/vc-modified :cyan
+    :ui/warning :yellow
+  }

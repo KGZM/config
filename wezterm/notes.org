@@ -1,0 +1,128 @@
+#+TITLE: WezTerm Config Notes
+#+DATE: 2026-02-28
+
+* Impressions
+
+- Copy mode is a game changer. Mouseless selection, very keyboard centric.
+- QuickSelect mode is also excellent.
+- Command palette is strong out of the box and extensible.
+- Visually polished by default.
+
+* Keybindings
+
+** Philosophy
+- Use leader key + command palette style bindings.
+- Leave prime real estate alone — even Ctrl+Shift is somewhat prime.
+- Bind frequently-used actions only; use palette for everything else.
+- Eventually: ~config.disable_default_key_bindings = true~ to reclaim everything,
+  then add back only what we want. Not doing this immediately.
+
+** Leader Key
+- ~SUPER+b~ is the candidate. "Superb!" Timeout 1000ms.
+- Show LEADER active state in right status:
+
+#+begin_src lua
+local wezterm = require 'wezterm'
+
+wezterm.on('update-right-status', function(window, pane)
+  local leader = ''
+  if window:leader_is_active() then
+    leader = 'LEADER'
+  end
+  window:set_right_status(leader)
+end)
+
+config.leader = { key = 'b', mods = 'SUPER', timeout_milliseconds = 1000 }
+config.colors = {
+  compose_cursor = 'orange', -- visual indicator when leader is active
+}
+#+end_src
+
+** Custom Command Palette
+- ~wezterm.action.InputSelector~ — build your own picker UI, works great
+  as a leader-bound action to avoid needing individual bindings for everything.
+- See: https://wezterm.org/config/lua/keyassignment/InputSelector.html
+
+** Font Size
+- Must have: ~adjust_window_size_when_changing_font_size = true~
+- When we nuke default bindings, add font size adjustment back explicitly.
+
+* QuickSelect
+
+- Incredible for grabbing text without mouse.
+- Adjust ~quick_select_alphabet~ to prioritize home row keys on both hands.
+- Add custom patterns:
+
+#+begin_src lua
+config.quick_select_patterns = {
+  '[0-9a-f]{7,40}', -- sha1 hashes (also a default)
+}
+#+end_src
+
+* Domains & Workspaces
+
+- Still somewhat mysterious — need to read docs carefully.
+- A window can seemingly connect to multiple domains.
+- Workspaces appear to be shared by name across domains? TBD.
+- You can launch arbitrary tabs on other domains from the launcher.
+- *Workspaces are the primary unit of organization* — window-like contexts
+  with their own tab sets.
+
+* Mux
+
+Connect every window to the local mux server on startup:
+
+#+begin_src lua
+config.unix_domains = {
+  { name = 'unix' },
+}
+
+-- Connect to local mux by default instead of spawning a bare window
+config.default_gui_startup_args = { 'connect', 'unix' }
+#+end_src
+
+This means every window is mux-backed from the start.
+Paves the way for attaching remote mux servers (krunvm, podman, SSH).
+
+* Tab Bar
+
+- Consider ~wezterm.action.ShowTabNavigator~ instead of a visible tab bar.
+- Cosmetic options to evaluate:
+
+#+begin_src lua
+config.use_fancy_tab_bar = false
+-- config.enable_tab_bar = false
+-- config.tab_bar_at_bottom = true
+-- config.hide_tab_bar_if_only_one_tab = true
+#+end_src
+
+* Fonts & Colors
+
+** Font
+#+begin_src lua
+config.font = wezterm.font_with_fallback {
+  'Iosevka Term',
+  'Fira Code',
+  'Noto Mono',
+  'Liberation Mono',
+}
+#+end_src
+
+** Colors
+- Tokyo Night for now, matches nvim theme.
+
+* Cosmetics & Misc
+
+#+begin_src lua
+config.enable_kitty_keyboard = true
+config.quit_when_all_windows_are_closed = true
+
+-- Help Niri (and other tiling WMs) with window sizing
+config.tiling_desktop_environments = {
+  'X11 LG3D',
+  'X11 bspwm',
+  'X11 i3',
+  'X11 dwm',
+  'Wayland',
+}
+#+end_src

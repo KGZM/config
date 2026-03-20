@@ -1,0 +1,169 @@
+# vim: ft=swayconfig
+#
+# Default config for scroll
+#
+# Copy this to ~/.config/scroll/config and edit it to your liking.
+#
+# Read `man 5 scroll` for a complete reference.
+
+### Session environment
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE DISPLAY SCROLLSOCK
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE DISPLAY
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left H
+set $down J
+set $up K
+set $right L
+# Leader key sequence prefix
+set $leader $mod+space
+# Your preferred terminal emulator
+set $term wezterm
+# Your preferred application launcher
+set $menu foot -- launcha
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in @datadir@/backgrounds/scroll/)
+# output * bg @datadir@/backgrounds/scroll/Sway_Wallpaper_Blue_1920x1080.png fill
+#
+# Example configuration:
+#
+# output HDMI-A-1 resolution 1920x1080 position 1920,0
+output 'Tianma Microelectronics Ltd. TL134ADXP03 Unknown' position 0,0 scale 1.25
+output 'Samsung Electric Company SAMSUNG 0x01000E00' mode 3840x2160@60Hz scale 2 position 0,-1080
+output DP-9 mode 1920x1200@59.950Hz scale 1 position 2048,-1280
+output DP-8 mode 1920x1200@59.950Hz scale 1 position 2048,0
+#
+# You can get the names of your outputs by running: scrollmsg -t get_outputs
+
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'scrollmsg "output * power off"' resume 'scrollmsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+### Input configuration
+#
+# Example configuration:
+#
+  input type:touchpad {
+      dwt enabled
+      tap enabled
+      natural_scroll disabled
+      middle_emulation disabled
+      drag_lock disabled
+  }
+#
+#   input type:keyboard {
+#       xkb_layout "eu"
+#   }
+#
+# You can also configure each device individually.
+# Read `man 5 scroll-input` for more information about this section.
+
+### Windows defaults
+default_border pixel 1
+gaps inner 0
+gaps outer 0
+include ~/.config/scroll/colors.conf
+
+# titlebar_border_thickness 2
+
+# Idle inhibit for fullscreen windows
+for_window [all] inhibit_idle fullscreen
+
+# Layout settings
+layout_default_width 0.5
+layout_default_height 1.0
+layout_widths [0.5 0.666666667 1.0]
+layout_heights [0.33333333 0.5 0.666666667 1.0]
+
+# These are the default values for some useful scroll options, consult
+# `man 5 scroll` and change them to your preference
+
+# align_reset_auto yes
+# cursor_shake_magnify false
+cycle_size_wrap true
+# fullscreen_movefocus true nofollow
+# maximize_if_single false
+# workspace_next_on_output_create_empty true
+# xwayland_output_scale true
+# focus_wrapping no
+# focus_on_window_activation focus
+# xdg_activation_force false
+
+# Animations
+animations {
+    enabled yes
+    default yes 300 var 3 [ 0.215 0.61 0.355 1 ]
+    window_open yes 300 var 3 [ 0 0 1 1 ]
+    window_move yes 300 var 3 [ 0.215 0.61 0.355 1 ] off 0.05 6 [0 0.6 0.4 0 1 0 0.4 -0.6 1 -0.6]
+    window_size yes 300 var 3 [ -0.35 0 0 0.5 ]
+}
+
+### Jump labels
+jump_labels_keys hjklasdf
+
+### Floating modifier
+floating_modifier $mod normal
+
+focus_wrapping no
+
+### Gestures
+bindgesture swipe:4:right workspace next
+bindgesture swipe:4:left workspace prev
+bindgesture swipe:4:up scale_workspace overview
+gesture_scroll_sensitivity -1.0
+
+### Emergency key bindings (fallback if bindings.conf fails to load)
+# Keep this minimal — these keys must not overlap with bindings.toml entries
+# unless those entries are marked noemit = true.
+bindsym $mod+Ctrl+Return exec foot
+bindsym $mod+Shift+c reload
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+### Generated key bindings (overrides emergency set above)
+include ~/.config/scroll/bindings.conf
+
+### Status Bar:
+# Read `man 5 scroll-bar` for more information about this section.
+bar {
+    position top
+    mode invisible
+    font pango:Iosevka Light 11
+    strip_workspace_numbers yes
+    binding_mode_indicator no
+    scroller_indicator no
+    trails_indicator no
+    status_padding 0
+    status_command scrollbar-status
+
+    colors {
+        background         $bar_bg
+        statusline         $bar_fg
+        separator          $bar_bg
+        focused_workspace  $bar_accent $bar_accent $bar_fg
+        active_workspace   $bar_bg     $bar_bg     $bar_dim
+        inactive_workspace $bar_bg     $bar_bg     $bar_dim
+        urgent_workspace   $bar_urgent $bar_urgent $bar_bg
+        binding_mode       $bar_accent $bar_accent $bar_fg
+        scroller           $bar_accent $bar_accent $bar_fg
+    }
+}
+
+include @sysconfdir@/scroll/config.d/*

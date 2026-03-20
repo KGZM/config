@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# app-launcher-preview — fzf preview pane for app-launcher
+
+IFS=$'\t' read -r display keywords exec_cmd terminal icon desc <<< "$1"
+
+find_icon() {
+    local name="$1"
+    [[ -z "$name" ]] && return
+    if [[ "$name" == /* ]] && [[ -f "$name" ]]; then
+        echo "$name"; return
+    fi
+    for size in 256 128 96 64 48; do
+        for dir in "$HOME/.local/share/icons/hicolor/${size}x${size}/apps" \
+                   "$HOME/.local/share/flatpak/exports/share/icons/hicolor/${size}x${size}/apps" \
+                   "/var/lib/flatpak/exports/share/icons/hicolor/${size}x${size}/apps" \
+                   "/usr/share/icons/hicolor/${size}x${size}/apps"; do
+            for ext in png svg; do
+                [[ -f "$dir/${name}.${ext}" ]] && { echo "$dir/${name}.${ext}"; return; }
+            done
+        done
+    done
+    for dir in "$HOME/.local/share/icons/hicolor/scalable/apps" \
+               "$HOME/.local/share/flatpak/exports/share/icons/hicolor/scalable/apps" \
+               "/var/lib/flatpak/exports/share/icons/hicolor/scalable/apps" \
+               "/usr/share/icons/hicolor/scalable/apps"; do
+        [[ -f "$dir/${name}.svg" ]] && { echo "$dir/${name}.svg"; return; }
+    done
+    for ext in png svg xpm; do
+        [[ -f "/usr/share/pixmaps/${name}.${ext}" ]] && { echo "/usr/share/pixmaps/${name}.${ext}"; return; }
+    done
+}
+
+icon_file=$(find_icon "$icon")
+if [[ -n "$icon_file" ]]; then
+    magick "$icon_file" -resize 96x96 -background none -gravity center -extent 96x96 sixel:- 2>/dev/null
+fi
+
+printf '\033[1m%s\033[0m\n' "$display"
+[[ -n "$desc" ]]     && printf '%s\n' "$desc"
+[[ -n "$keywords" ]] && printf '\n\033[2m%s\033[0m\n' "$keywords"

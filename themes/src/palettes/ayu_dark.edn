@@ -1,0 +1,75 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Ayu Dark"
+    :metadata.theme/name "ayu-dark"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#2f3238"
+    :base1 "#565b66"
+    :base2 "#213145"
+    :base3 "#0b0e14"
+    :base4 "#f5faff"
+    :base5 "#373b42"
+    :base6 "#373b42"
+    :base7 "#080a0e"
+    :base8 "#07080c"
+    :bg "#0d1017"
+    :bg-alt "#090c11"
+    :blue "#59c2ff"
+    :cyan "#39bae6"
+    :dark-blue "#479bcc"
+    :dark-cyan "#73b8ff"
+    :fg "#bfbdb6"
+    :fg-alt "#565b66"
+    :green "#7fd962"
+    :grey "#090c11"
+    :magenta "#d2a6ff"
+    :orange "#ff8f40"
+    :red "#f07178"
+    :teal "#95e6cb"
+    :violet "#dbb7ff"
+    :yellow "#ffb454"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/comment :base6
+    :syntax/constant :magenta
+    :syntax/doc-comment "#696c71"
+    :syntax/function :yellow
+    :syntax/keyword :orange
+    :syntax/method :yellow
+    :syntax/number :yellow
+    :syntax/operator "#f29668"
+    :syntax/string :green
+    :syntax/type "#e6b673"
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :grey
+    :ui/border-focus :base2
+    :ui/border-inactive :base3
+    :ui/cursor-bg "#e6b450"
+    :ui/cursor-fg :bg
+    :ui/error "#d95757"
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg "#e6b450"
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base4
+    :ui/link "#e6b450"
+    :ui/match :orange
+    :ui/modeline-bg "#080a0f"
+    :ui/modeline-bg-inactive :grey
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt "#e6b450"
+    :ui/region :base2
+    :ui/search-dim-bg "#a17e37"
+    :ui/selection-bg :base2
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#aad94c"
+    :ui/vc-deleted "#f26d78"
+    :ui/vc-modified :cyan
+    :ui/warning :yellow
+  }

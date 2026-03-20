@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Peacock"
+    :metadata.theme/name "peacock"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#2b2a27"
+    :base1 "#1c1f24"
+    :base2 "#202328"
+    :base3 "#23272e"
+    :base4 "#3f444a"
+    :base5 "#5B6268"
+    :base6 "#73797e"
+    :base7 "#9ca0a4"
+    :base8 "#DFDFDF"
+    :bg "#2b2a27"
+    :bg-alt "#1F1E1D"
+    :blue "#51afef"
+    :cyan "#46D9FF"
+    :dark-blue "#2257A0"
+    :dark-cyan "#5699AF"
+    :fg "#ede0ce"
+    :fg-alt "#5B6268"
+    :green "#98be65"
+    :grey "#3f444a"
+    :magenta "#c678dd"
+    :orange "#cb4b16"
+    :red "#ff5d38"
+    :teal "#26a6a6"
+    :violet "#a9a1e1"
+    :yellow "#bcd42a"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :red
+    :syntax/comment :fg-alt
+    :syntax/constant :red
+    :syntax/doc-comment "#83898d"
+    :syntax/function :yellow
+    :syntax/keyword :teal
+    :syntax/method :yellow
+    :syntax/number :red
+    :syntax/operator :red
+    :syntax/string :yellow
+    :syntax/type "#f8f8f0"
+    :syntax/variable "#f8f8f0"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#a60033"
+    :ui/border-inactive :base3
+    :ui/cursor-bg :red
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :red
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg :grey
+    :ui/link :red
+    :ui/match :orange
+    :ui/modeline-bg "#1b1b1a"
+    :ui/modeline-bg-inactive "#262523"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt "#545668"
+    :ui/region "#403f3e"
+    :ui/search-dim-bg "#b24127"
+    :ui/selection-bg "#a60033"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

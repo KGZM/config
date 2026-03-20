@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Nord Light"
+    :metadata.theme/name "nord-light"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#F0F4FC"
+    :base1 "#E3EAF5"
+    :base2 "#D8DEE9"
+    :base3 "#C2D0E7"
+    :base4 "#B8C5DB"
+    :base5 "#AEBACF"
+    :base6 "#A1ACC0"
+    :base7 "#60728C"
+    :base8 "#485163"
+    :bg "#E5E9F0"
+    :bg-alt "#D8DEE9"
+    :blue "#3B6EA8"
+    :cyan "#398EAC"
+    :dark-blue "#5272AF"
+    :dark-cyan "#2C7088"
+    :fg "#3B4252"
+    :fg-alt "#2E3440"
+    :green "#4F894C"
+    :grey "#B8C5DB"
+    :magenta "#97365B"
+    :orange "#AC4426"
+    :red "#99324B"
+    :teal "#29838D"
+    :violet "#842879"
+    :yellow "#9A7500"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :teal
+    :syntax/comment "#8b94a5"
+    :syntax/constant :magenta
+    :syntax/doc-comment "#828b9b"
+    :syntax/function :teal
+    :syntax/keyword :blue
+    :syntax/method :teal
+    :syntax/number :magenta
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable :violet
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#90abcc"
+    :ui/border-inactive :base3
+    :ui/cursor-bg "#5d86b6"
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg "#5d86b6"
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg "#bec7d8"
+    :ui/link "#5d86b6"
+    :ui/match :orange
+    :ui/modeline-bg "#e0e4eb"
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base6
+    :ui/region :grey
+    :ui/search-dim-bg "#415d7f"
+    :ui/selection-bg "#90abcc"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

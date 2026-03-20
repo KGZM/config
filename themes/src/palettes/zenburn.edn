@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Zenburn"
+    :metadata.theme/name "zenburn"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#000000"
+    :base1 "#2B2B2B"
+    :base2 "#303030"
+    :base3 "#383838"
+    :base4 "#494949"
+    :base5 "#4F4F4F"
+    :base6 "#5F5F5F"
+    :base7 "#6F6F6F"
+    :base8 "#FFFFEF"
+    :bg "#3F3F3F"
+    :bg-alt "#383838"
+    :blue "#8CD0D3"
+    :cyan "#93E0E3"
+    :dark-blue "#2257A0"
+    :dark-cyan "#5699AF"
+    :fg "#DCDCDC"
+    :fg-alt "#989890"
+    :green "#7F9F7F"
+    :grey "#494949"
+    :magenta "#DC8CC3"
+    :orange "#DFAF8F"
+    :red "#CC9393"
+    :teal "#4db5bd"
+    :violet "#a9a1e1"
+    :yellow "#F0DFAF"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :fg
+    :syntax/comment :green
+    :syntax/constant "#BFEBBF"
+    :syntax/doc-comment "#9FC59F"
+    :syntax/function :cyan
+    :syntax/keyword :yellow
+    :syntax/method :cyan
+    :syntax/number :fg
+    :syntax/operator :blue
+    :syntax/string :red
+    :syntax/type "#7CB8BB"
+    :syntax/variable :orange
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :bg-alt
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :bg-alt
+    :ui/isearch-bg :base6
+    :ui/isearch-fg "#D0BF8F"
+    :ui/line-number-current-fg "#D0BF8F"
+    :ui/line-number-fg :base7
+    :ui/link "#D0BF8F"
+    :ui/match :orange
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive "#353535"
+    :ui/modeline-fg "#8FB28F"
+    :ui/modeline-fg-alt :fg-alt
+    :ui/region :base1
+    :ui/search-dim-bg :bg-alt
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

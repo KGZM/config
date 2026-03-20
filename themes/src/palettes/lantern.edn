@@ -1,0 +1,75 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Lantern"
+    :metadata.theme/name "lantern"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1b110e"
+    :base1 "#1E1310"
+    :base2 "#2D1F1A"
+    :base3 "#2D1E19"
+    :base4 "#3F2F2A"
+    :base5 "#554541"
+    :base6 "#694949"
+    :base7 "#987070"
+    :base8 "#C18E76"
+    :bg "#261b17"
+    :bg-alt "#291812"
+    :blue "#66a4a4"
+    :cyan "#46D9FF"
+    :dark-blue "#4395a3"
+    :dark-cyan "#5699AF"
+    :fg "#e4cbb3"
+    :fg-alt "#5B6268"
+    :green "#98971a"
+    :grey "#3F2F2A"
+    :magenta "#d3869b"
+    :orange "#e35b15"
+    :red "#cc241d"
+    :teal "#4db5bd"
+    :violet "#805b87"
+    :yellow "#d79921"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base8
+    :syntax/constant :violet
+    :syntax/doc-comment "#7f7370"
+    :syntax/function :orange
+    :syntax/keyword :blue
+    :syntax/method :cyan
+    :syntax/number :yellow
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable "#e4b6c3"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#532f28"
+    :ui/border-inactive :base3
+    :ui/cursor-bg "#aa6a1f"
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link "#aa6a1f"
+    :ui/match :orange
+    :ui/modeline-bg "#241510"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region "#532f28"
+    :ui/search-dim-bg "#764a15"
+    :ui/selection-bg "#532f28"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

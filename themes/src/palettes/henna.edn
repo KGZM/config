@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Henna"
+    :metadata.theme/name "henna"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#10151a"
+    :base1 "#181A1F"
+    :base2 "#1B1F23"
+    :base3 "#262D35"
+    :base4 "#282C34"
+    :base5 "#2c313a"
+    :base6 "#3B4048"
+    :base7 "#495162"
+    :base8 "#606F73"
+    :bg "#21272e"
+    :bg-alt "#1B1F23"
+    :blue "#56b5c2"
+    :cyan "#56b6c2"
+    :dark-blue "#2257A0"
+    :dark-cyan "#2e4a54"
+    :fg "#f8f8f0"
+    :fg-alt "#6B717D"
+    :green "#53df83"
+    :grey "#737c8c"
+    :magenta "#FFB8D1"
+    :orange "#e74c3c"
+    :red "#e74c3c"
+    :teal "#1abc9c"
+    :violet "#C5A3FF"
+    :yellow "#ECBE7B"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :teal
+    :syntax/comment :base8
+    :syntax/constant :teal
+    :syntax/doc-comment :base8
+    :syntax/function :red
+    :syntax/keyword :teal
+    :syntax/method :red
+    :syntax/number :teal
+    :syntax/operator :red
+    :syntax/string :green
+    :syntax/type :red
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :cyan
+    :ui/border-inactive :base3
+    :ui/cursor-bg :red
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :red
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base7
+    :ui/link :red
+    :ui/match :red
+    :ui/modeline-bg "#161a1d"
+    :ui/modeline-bg-inactive "#181b1f"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base7
+    :ui/region :dark-cyan
+    :ui/search-dim-bg "#a1352a"
+    :ui/selection-bg :cyan
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#9cd230"
+    :ui/vc-deleted "#b83c30"
+    :ui/vc-modified :blue
+    :ui/warning :yellow
+  }

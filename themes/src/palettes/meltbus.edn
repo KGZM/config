@@ -1,0 +1,67 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Meltbus"
+    :metadata.theme/name "meltbus"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base1 "#111111"
+    :base2 "#242424"
+    :base3 "#464646"
+    :base4 "#686868"
+    :base5 "#8a8a8a"
+    :base6 "#acacac"
+    :base7 "#cecece"
+    :base8 "#efefef"
+    :blue "#87afff"
+    :cyan "#46D9FF"
+    :dark-blue "#7070aa"
+    :dark-cyan "#5699AF"
+    :fg "#dddddd"
+    :fg-alt "#dddddd"
+    :green "#448844"
+    :grey "#686868"
+    :magenta "#db7093"
+    :orange "#da8548"
+    :red "#f8b0b0"
+    :teal "#c0f860"
+    :violet "#a9a1e1"
+    :yellow "#cdad00"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :base5
+    :syntax/comment :grey
+    :syntax/constant :base5
+    :syntax/doc-comment :base5
+    :syntax/function :fg
+    :syntax/keyword :fg
+    :syntax/method :fg
+    :syntax/number :fg
+    :syntax/operator :base5
+    :syntax/string :base6
+    :syntax/type :base6
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/border-focus :base3
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base5
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base2
+    :ui/search-dim-bg "#5e7ab2"
+    :ui/selection-bg :base3
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :orange
+  }

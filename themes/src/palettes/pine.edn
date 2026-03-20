@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Pine"
+    :metadata.theme/name "pine"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0d1011"
+    :base1 "#0c1400"
+    :base2 "#0c1400"
+    :base3 "#121e00"
+    :base4 "#353e29"
+    :base5 "#49503d"
+    :base6 "#928374"
+    :base7 "#d5c4a1"
+    :base8 "#fbf1c7"
+    :bg "#0c1400"
+    :bg-alt "#121e00"
+    :blue "#83a598"
+    :cyan "#8ec07c"
+    :dark-blue "#458588"
+    :dark-cyan "#689d6a"
+    :fg "#d5c9b0"
+    :fg-alt "#d5c4a1"
+    :green "#86914e"
+    :grey "#928374"
+    :magenta "#cc241d"
+    :orange "#fe8019"
+    :red "#ce4e2b"
+    :teal "#8ec07c"
+    :violet "#d3869b"
+    :yellow "#e5aa2b"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/cyan :teal
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base5
+    :syntax/constant :violet
+    :syntax/doc-comment "#dfd2b8"
+    :syntax/function :teal
+    :syntax/keyword :red
+    :syntax/method :teal
+    :syntax/number :violet
+    :syntax/operator :teal
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable :teal
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#222b14"
+    :ui/border-inactive :bg-alt
+    :ui/cursor-bg :fg-alt
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :bg-alt
+    :ui/isearch-bg :orange
+    :ui/isearch-fg :base0
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base5
+    :ui/link :fg-alt
+    :ui/match :orange
+    :ui/modeline-bg "#222b14"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :fg-alt
+    :ui/region "#222b14"
+    :ui/search-dim-bg :yellow
+    :ui/selection-bg "#222b14"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#717b42"
+    :ui/vc-deleted "#af4224"
+    :ui/vc-modified "#6f8c81"
+    :ui/warning :yellow
+  }

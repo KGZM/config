@@ -1,0 +1,6 @@
+#!/bin/sh
+# hud-bar-launch — invoke the persistent status bar kitty panel
+exec kitty +kitten panel \
+    -o allow_remote_control=yes \
+    --edge=top --lines=1 --layer=overlay \
+    -- hud-bar

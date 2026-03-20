@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Rouge"
+    :metadata.theme/name "rouge"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#070A0E"
+    :base1 "#0E131D"
+    :base2 "#151D2B"
+    :base3 "#1F2A3F"
+    :base4 "#5D636E"
+    :base5 "#64727d"
+    :base6 "#B16E75"
+    :base7 "#E8E9EB"
+    :base8 "#F0F4FC"
+    :bg "#172030"
+    :bg-alt "#101828"
+    :blue "#6e94b9"
+    :cyan "#88C0D0"
+    :dark-blue "#1E6378"
+    :dark-cyan "#507681"
+    :fg "#FAFFF6"
+    :fg-alt "#A7ACB9"
+    :green "#A3B09A"
+    :grey "#64727d"
+    :magenta "#b18bb1"
+    :orange "#eabe9a"
+    :red "#c6797e"
+    :teal "#7ea9a9"
+    :violet "#5D80AE"
+    :yellow "#F7E3AF"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin "#DB6E8F"
+    :syntax/comment :grey
+    :syntax/constant :red
+    :syntax/doc-comment :green
+    :syntax/function "#F9B5AC"
+    :syntax/keyword :magenta
+    :syntax/method "#DB6E8F"
+    :syntax/number :orange
+    :syntax/operator :magenta
+    :syntax/string :green
+    :syntax/type :red
+    :syntax/variable :red
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base4
+    :ui/border-inactive :base3
+    :ui/cursor-bg :base6
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :base6
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg "#838e96"
+    :ui/link :base6
+    :ui/match :orange
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive "#141c2b"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base6
+    :ui/region :base4
+    :ui/search-dim-bg :base4
+    :ui/selection-bg :base4
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

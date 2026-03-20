@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Ephemeral"
+    :metadata.theme/name "ephemeral"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#181e26"
+    :base1 "#1e262d"
+    :base2 "#242d39"
+    :base3 "#2a3542"
+    :base4 "#323f4e"
+    :base5 "#364455"
+    :base6 "#505d6f"
+    :base7 "#77818f"
+    :base8 "#ebedef"
+    :bg "#323f4e"
+    :bg-alt "#28323e"
+    :blue "#92b6f4"
+    :cyan "#79e6f3"
+    :dark-blue "#9f92f4"
+    :dark-cyan "#24d1e7"
+    :fg "#f8f8f2"
+    :fg-alt "#fdfdfd"
+    :green "#53e2ae"
+    :grey "#3d4c5f"
+    :magenta "#BD99FF"
+    :orange "#f2a272"
+    :red "#f48fb1"
+    :teal "#a1efd3"
+    :violet "#8897f4"
+    :yellow "#f1fa8c"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :yellow
+    :syntax/comment "#56687e"
+    :syntax/constant "#985EFF"
+    :syntax/doc-comment "#56687e"
+    :syntax/function "#87DFEB"
+    :syntax/keyword :yellow
+    :syntax/method :teal
+    :syntax/number :green
+    :syntax/operator :blue
+    :syntax/string :red
+    :syntax/type :cyan
+    :syntax/variable "#e7c7f1"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg "#87DFEB"
+    :ui/cursor-fg :bg
+    :ui/error :orange
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg "#87DFEB"
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :blue
+    :ui/line-number-fg :grey
+    :ui/link "#8895a4"
+    :ui/match :orange
+    :ui/modeline-bg :bg
+    :ui/modeline-bg-inactive :base3
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt "#56687e"
+    :ui/region :base1
+    :ui/search-dim-bg "#5e9ca4"
+    :ui/selection-bg :blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :blue
+    :ui/vc-deleted :orange
+    :ui/vc-modified :teal
+    :ui/warning :yellow
+  }

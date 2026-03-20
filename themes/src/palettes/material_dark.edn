@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Material Dark"
+    :metadata.theme/name "material-dark"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#171F24"
+    :base1 "#262626"
+    :base2 "#303030"
+    :base3 "#3A3A3A"
+    :base4 "#4a4a4a"
+    :base5 "#585858"
+    :base6 "#626262"
+    :base7 "#767676"
+    :base8 "#A8A8A8"
+    :bg "#212121"
+    :bg-alt "#3e3e3e"
+    :blue "#82aaff"
+    :cyan "#89DDFF"
+    :dark-blue "#7986E7"
+    :dark-cyan "#80cbc4"
+    :fg "#EEFFFF"
+    :fg-alt "#BFC7D5"
+    :green "#c3e88d"
+    :grey "#585858"
+    :magenta "#c792ea"
+    :orange "#F78C6C"
+    :red "#f57373"
+    :teal "#44b9b1"
+    :violet "#bb80b3"
+    :yellow "#ffcb6b"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :base6
+    :syntax/constant :orange
+    :syntax/doc-comment :base6
+    :syntax/function :blue
+    :syntax/keyword :cyan
+    :syntax/method :blue
+    :syntax/number :orange
+    :syntax/operator :cyan
+    :syntax/string :green
+    :syntax/type :magenta
+    :syntax/variable :yellow
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base4
+    :ui/border-inactive :base3
+    :ui/cursor-bg :magenta
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :magenta
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :cyan
+    :ui/line-number-fg :grey
+    :ui/link :magenta
+    :ui/match :orange
+    :ui/modeline-bg :base2
+    :ui/modeline-bg-inactive "#202020"
+    :ui/modeline-fg :base8
+    :ui/modeline-fg-alt :base6
+    :ui/region :base3
+    :ui/search-dim-bg "#617446"
+    :ui/selection-bg :base4
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :blue
+    :ui/warning :yellow
+  }

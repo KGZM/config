@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Dracula"
+    :metadata.theme/name "dracula"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1E2029"
+    :base1 "#282a36"
+    :base2 "#373844"
+    :base3 "#44475a"
+    :base4 "#565761"
+    :base5 "#6272a4"
+    :base6 "#b6b6b2"
+    :base7 "#ccccc7"
+    :base8 "#f8f8f2"
+    :bg "#282a36"
+    :bg-alt "#1E2029"
+    :blue "#61bfff"
+    :cyan "#8be9fd"
+    :dark-blue "#0189cc"
+    :dark-cyan "#8be9fd"
+    :fg "#f8f8f2"
+    :fg-alt "#e2e2dc"
+    :green "#50fa7b"
+    :grey "#565761"
+    :magenta "#ff79c6"
+    :orange "#ffb86c"
+    :red "#ff5555"
+    :teal "#0189cc"
+    :violet "#bd93f9"
+    :yellow "#f1fa8c"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base5
+    :syntax/constant :cyan
+    :syntax/doc-comment "#8995ba"
+    :syntax/function :green
+    :syntax/keyword :magenta
+    :syntax/method :teal
+    :syntax/number :violet
+    :syntax/operator :violet
+    :syntax/string :yellow
+    :syntax/type :violet
+    :syntax/variable "#ffc9e8"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :teal
+    :ui/border-inactive :base3
+    :ui/cursor-bg :violet
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :violet
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base5
+    :ui/link :violet
+    :ui/match :orange
+    :ui/modeline-bg "#22232d"
+    :ui/modeline-bg-inactive "#252631"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base3
+    :ui/search-dim-bg "#8466ae"
+    :ui/selection-bg :teal
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

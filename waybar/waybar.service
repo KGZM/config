@@ -1,0 +1,16 @@
+[Unit]
+Description=Waybar status bar
+Documentation=https://github.com/Alexays/Waybar
+PartOf=scroll.service
+After=scroll.service
+Requires=graphical-session.target
+
+[Service]
+Type=simple
+# Pass SCROLLSOCK as SWAYSOCK so waybar's sway/* modules can connect
+ExecStart=/bin/sh -c 'SWAYSOCK=${SCROLLSOCK} waybar'
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=graphical-session.target

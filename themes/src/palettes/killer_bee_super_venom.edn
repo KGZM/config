@@ -1,0 +1,163 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Killer Bee Super Venom - Terminal Toxicity & Anaphylactic Shock"
+    :metadata.theme/name "killer-bee-super-venom"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    ;; Base colors (The underlying venom)
+    :base0 "#000000" ;; Void
+    :base1 "#110000" ;; Blood clot
+    :base2 "#220011" ;; Deep bruise
+    :base3 "#331100" ;; Rust
+    :base4 "#ff0055" ;; Hot Pink Venom
+    :base5 "#00ffcc" ;; Toxic Teal
+    :base6 "#ffff00" ;; Wasp Yellow
+    :base7 "#ccff00" ;; Sickly Green
+    :base8 "#ffffff" ;; Blinding Flash
+
+    :bg "#000000"
+    :bg-alt "#0a0a00"
+    :fg "#ffff00"
+    :fg-alt "#00ffff"
+
+    :blue "#ff0095"
+    :cyan "#ffff00"
+    :dark-blue "#1a1a5a"
+    :dark-cyan "#006666"
+    :green "#00ff00"
+    :grey "#333333"
+    :magenta "#ff5500"
+    :orange "#00f0ff"
+    :red "#ff0000"
+    :teal "#00ffaa"
+    :violet "#9d00ff"
+    :yellow "#ffffff"
+
+    ;; ── Base UI & Syntax ──────────────────────────────────────────────
+    :terminal/bright-white :fg
+    :syntax/builtin :orange
+    :syntax/comment :base3
+    :syntax/constant :blue
+    :syntax/doc-comment :base2
+    :syntax/function :cyan
+    :syntax/keyword :red
+    :syntax/method :green
+    :syntax/number :magenta
+    :syntax/operator :fg
+    :syntax/string :teal
+    :syntax/type :violet
+    :syntax/variable :fg
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :cyan
+    :ui/border-inactive :base1
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base2
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :blue
+    :ui/line-number-fg :base3
+    :ui/link :orange
+    :ui/match :magenta
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive :base0
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base3
+    :ui/region :base2
+    :ui/search-dim-bg :base1
+    :ui/selection-bg :base3
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :blue
+    :ui/warning :magenta
+
+    ;; ── ABSOLUTE INSANITY: Application Overrides ──────────────────────
+
+    ;; Emacs: Blinding Light Mode Inversion
+    :emacs/bg "#ffffff"
+    :emacs/bg-alt "#eeeeee"
+    :emacs/fg "#000000"
+    :emacs/fg-alt "#333333"
+    :emacs/base0 "#ffffff"
+    :emacs/base1 "#f0f0f0"
+    :emacs/base2 "#e0e0e0"
+    :emacs/base3 "#d0d0d0"
+    :emacs/base4 "#c0c0c0"
+    :emacs/base5 "#b0b0b0"
+    :emacs/base6 "#a0a0a0"
+    :emacs/base7 "#909090"
+    :emacs/base8 "#000000"
+    :emacs/builtin "#ff0000"
+    :emacs/comments "#0000ff"
+    :emacs/doc-comments "#0000aa"
+    :emacs/constants "#ff00ff"
+    :emacs/functions "#00aa00"
+    :emacs/keywords "#ffaa00"
+    :emacs/methods "#00aaaa"
+    :emacs/operators "#000000"
+    :emacs/type "#aa00aa"
+    :emacs/strings "#00aa00"
+    :emacs/variables "#000000"
+    :emacs/numbers "#ff0000"
+    :emacs/error "#ff0000"
+    :emacs/warning "#ffaa00"
+    :emacs/success "#00aa00"
+    :emacs/highlight "#ffff00"
+    :emacs.face.mode-line/background "#ffff00"
+    :emacs.face.mode-line/foreground "#000000"
+    :emacs.face.mode-line-inactive/background "#aaaaaa"
+    :emacs.face.mode-line-inactive/foreground "#000000"
+
+    ;; Neovim: Toxic Green & Magenta Sludge
+    :nvim.Normal/bg "#001100"
+    :nvim.Normal/fg "#ff00ff"
+    :nvim.NormalNC/bg "#000a00"
+    :nvim.NormalNC/fg "#aa00aa"
+    :nvim.Comment/fg "#005500"
+    :nvim.String/fg "#ffff00"
+    :nvim.Keyword/fg "#00ff00"
+    :nvim.Function/fg "#00ffff"
+    :nvim.CursorLine/bg "#003300"
+    :nvim.LineNr/fg "#00ff00"
+    :nvim.StatusLine/bg "#ff00ff"
+    :nvim.StatusLine/fg "#000000"
+
+    ;; Kitty: Deep Sea Red Warning
+    :kitty/background "#000022"
+    :kitty/foreground "#ff0000"
+    :kitty/cursor "#00ff00"
+    :kitty/cursor-text "#000000"
+    :kitty/selection-bg "#ff0000"
+    :kitty/selection-fg "#ffffff"
+    :kitty/active-tab-bg "#ff00ff"
+    :kitty/active-tab-fg "#000000"
+    :kitty/inactive-tab-bg "#000055"
+    :kitty/inactive-tab-fg "#aaaaaa"
+
+    ;; Scroll (Window Manager): Magenta Nightmare
+    :scroll/bg "#220022"
+    :scroll/fg "#00ff00"
+    :scroll/border-focus "#ffff00"
+    :scroll/border-inactive "#550055"
+    :scroll/wallpaper "#110011"
+    :scroll/selection-bg "#00ffff"
+
+    ;; Waybar: High-Vis Construction Zone
+    :waybar/bg "#ffff00"
+    :waybar/fg "#000000"
+    :waybar/bg-alt "#cccc00"
+    :waybar/dim-fg "#555555"
+
+    ;; Qutebrowser: Blood Red
+    :qutebrowser/bg "#330000"
+    :qutebrowser/fg "#ffaaaa"
+    :qutebrowser/bg-alt "#220000"
+    :qutebrowser/highlight "#ff0000"
+    :qutebrowser/link "#00ffff"
+    :qutebrowser/string "#ffff00"
+  }

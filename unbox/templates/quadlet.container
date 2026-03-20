@@ -1,0 +1,139 @@
+# -*- mode: conf; -*-
+# vim: set ft=systemd cms=#\ %s :
+## Quadlet Template for Unbox Environments
+## Copy to ~/.config/containers/systemd/<name>.container, then:
+##   systemctl --user daemon-reload && systemctl --user start <name>.service
+
+[Unit]
+Description=Unbox Environment: %N
+
+[Container]
+## --- 1. IMAGE ---
+## Use a registry image or reference a local .build unit (auto-wires the build
+## service dependency when the name ends in .build).
+# Image=fedora:latest
+Image=%N.build
+
+## --- 2. ARCHETYPE (Choose one) ---
+
+## --- ARCHETYPE: FULL HOME ---
+## Full host integration — shares your home directory, network, PID/IPC
+## namespaces. Use this for dev environments that need your dotfiles, mise
+## shims, SSH agent, editors, GUI apps, etc. This is the distrobox pattern
+## done with plain Quadlet.
+##
+## Requires an entrypoint that:
+##   1. Mounts a private devpts (handled by Mount= below — no entrypoint needed)
+##   2. Renames the placeholder user to match your host username
+##   3. Drops from root to that user via tini + runuser
+## See: unbox/container/entrypoint.sh and unbox/templates/Containerfile.quadlet
+##
+## Run as root inside the container so the entrypoint can rename the user.
+## keep-id maps your host UID into the container so bind-mounted files have
+## correct ownership. The entrypoint drops to your user before exec.
+User=0
+Group=0
+Environment=HOME=%h
+##
+Network=host
+## --ipc=host   : share host IPC namespace (shared memory, semaphores)
+## --pid=host   : share host PID namespace (see host processes, needed for
+##                tools like htop, strace, and for tini subreaper behaviour)
+## --privileged : full Linux capabilities within the user namespace
+## --runtime=crun: explicit runtime; crun is faster and better maintained
+PodmanArgs=--ipc=host --pid=host --privileged --runtime=crun
+SecurityLabelDisable=true
+PidsLimit=-1
+Ulimit=host
+## Preserves supplementary groups so binaries that check group membership
+## (audio, kvm, dialout, etc.) work without re-adding the user inside the image.
+Annotation=run.oci.keep_original_groups=1
+##
+## Mounts your home at the same path it has on the host.
+Volume=%h:%h:rslave
+## Host root at /run/host so you can call host binaries directly at
+## /run/host/usr/bin/… without going through flatpak-spawn.
+Volume=/:/run/host/:rslave
+Volume=/tmp:/tmp:rslave
+Volume=/dev:/dev:rslave
+Volume=/sys:/sys:rslave
+Volume=/sys/fs/selinux:/sys/fs/selinux
+Volume=/var/log/journal:/var/log/journal
+##
+## Private devpts — gives the container its own isolated PTY namespace.
+## Without this, exec -t sessions can't chown slave PTYs (the host devpts
+## rejects the chown). gid=5 (tty group) + mode=620 matches what distrobox
+## sets up in its init, but done declaratively at creation time.
+## /dev/ptmx from the /dev:/dev mount resolves through pts/ptmx to this
+## private instance if /dev/ptmx is a symlink on the host (it is on Fedora).
+Mount=type=devpts,destination=/dev/pts,gid=5,mode=620
+
+## --- ARCHETYPE: SERVICE ---
+## Highly restricted background service (database, web server, etc.).
+## No host namespace sharing; expose only specific ports.
+##
+# Network=private
+# PublishPort=8080:8080
+# PodmanArgs=--ipc=private --pid=private
+# Volume=%h/containers/%N/data:/data:rw
+
+## --- ARCHETYPE: ISOLATED APP ---
+## Restricted home at ~/containers/%N for GUI apps (VCVRack, Blender, DAWs).
+## Keeps app data off your host home while still accessing host network and
+## audio/graphics via the environment section below.
+##
+# Environment=HOME=%h/containers/%N
+# Volume=%h/containers/%N:%h/containers/%N:rslave
+# Network=host
+# Annotation=run.oci.keep_original_groups=1
+
+## --- 3. MICROVM (krun) ---
+## Replace the OCI runtime with krun to run this unit as a lightweight microVM.
+## The container image is used as the root filesystem; the VM boots in
+## milliseconds and is isolated at the hypervisor level rather than namespaces.
+## Requires: dnf install crun-krun
+##
+## NOTE: With krun, /dev, /sys, and /run/user are managed by the hypervisor.
+## Strip section 4 down to only explicit data volumes.
+##
+# Annotation=run.oci.handler=krun
+
+## --- 4. SYSTEM INTEGRATION ---
+ContainerName=%N
+HostName=%N
+
+UserNS=keep-id:size=65536
+
+Environment=SHELL=/usr/bin/fish
+Environment=container=podman
+## Fall back to the host terminfo database so terminal features work for
+## terminal types not installed inside the image.
+Environment=TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo
+
+Volume=/run/user/%U:/run/user/%U:rslave
+
+Volume=/etc/hosts:/etc/hosts:ro
+Volume=/etc/resolv.conf:/etc/resolv.conf:ro
+Volume=/etc/hostname:/etc/hostname:ro
+
+## --- 5. GUI, AUDIO & BUS ---
+## /run/user/%U covers all sockets (Wayland, Pipewire, D-Bus, Pulse).
+## Only the environment variables need to be set explicitly.
+
+Environment=WAYLAND_DISPLAY=${WAYLAND_DISPLAY}
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+Environment=DISPLAY=${DISPLAY}
+Environment=PULSE_SERVER=unix:/run/user/%U/pulse/native
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+
+## [GPU / DRI (AMD/Intel)]
+# AddDevice=/dev/dri
+
+## [GPU / NVIDIA (CDI)]
+# AddDevice=nvidia.com/gpu=all
+
+## [Systemd as PID 1]
+# RunInit=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,211 @@
+#!/usr/bin/env bb
+
+;; launcha — fzf-based XDG desktop entry launcher
+;;   GUI apps:      systemd-run transient unit (journaled, clean session detach)
+;;   Terminal apps: babashka.process/exec (foot becomes the app)
+
+(require '[babashka.process :as proc]
+         '[babashka.fs      :as fs]
+         '[clojure.string   :as str])
+
+(def desktop-dirs
+  [(fs/expand-home "~/.local/share/applications")
+   (fs/expand-home "~/.local/share/flatpak/exports/share/applications")
+   "/var/lib/flatpak/exports/share/applications"
+   "/usr/local/share/applications"
+   "/usr/share/applications"])
+
+(defn strip-field-codes [s]
+  (-> s (str/replace #"\s*%[fFuUickdDnNvm%]\s*" " ") str/trim))
+
+(defn parse-desktop-file [path]
+  ;; Returns [{:display :exec :terminal}] — default entry first, then actions.
+  (let [lines    (str/split-lines (slurp (str path)))
+        sections (reduce
+                  (fn [acc line]
+                    (cond
+                      (str/starts-with? line "[")
+                      (let [section (subs line 1 (str/index-of line "]"))]
+                        (conj acc {:section section :kvs []}))
+
+                      (and (seq acc) (str/includes? line "=") (not (str/starts-with? line "#")))
+                      (let [[k v] (str/split line #"=" 2)]
+                        (update acc (dec (count acc)) update :kvs conj [(str/trim k) v]))
+
+                      :else acc))
+                  []
+                  lines)
+        kv-map   (fn [kvs] (into {} kvs))
+        entry    (some #(when (= (:section %) "Desktop Entry") (kv-map (:kvs %))) sections)
+        actions  (filter #(str/starts-with? (:section %) "Desktop Action ") sections)]
+
+    (when (and entry
+               (not= (str/lower-case (get entry "NoDisplay" "false")) "true")
+               (not= (str/lower-case (get entry "Hidden"    "false")) "true")
+               (not (some #(str/starts-with? % "OnlyShowIn") (keys entry)))
+               (get entry "Name")
+               (get entry "Exec"))
+      (let [name     (get entry "Name")
+            terminal (= (str/lower-case (get entry "Terminal" "false")) "true")
+            icon     (get entry "Icon" "")
+            desc     (get entry "Comment" "")
+            keywords (->> (concat
+                           (str/split (get entry "Keywords" "") #";")
+                           (str/split (get entry "Categories" "") #";")
+                           [(get entry "GenericName" "")])
+                          (remove str/blank?)
+                          distinct
+                          (str/join " "))
+            default  {:display  name
+                      :exec     (get entry "Exec")
+                      :terminal terminal
+                      :keywords keywords
+                      :icon     icon
+                      :desc     desc}
+            act-entries (for [a actions
+                              :let [m (kv-map (:kvs a))]
+                              :when (and (get m "Name") (get m "Exec"))]
+                          {:display  (str name " — " (get m "Name"))
+                           :exec     (get m "Exec")
+                           :terminal terminal
+                           :keywords keywords
+                           :icon     icon
+                           :desc     (get m "Comment" desc)})]
+        (into [default] act-entries)))))
+
+(def mru-file (fs/expand-home "~/.cache/app-launcher/mru"))
+
+(def theme (clojure.edn/read-string (slurp (str (fs/expand-home "~/.config/theme.edn")))))
+
+(defn theme-hex [k] (str/replace (str (get theme k "#000000")) #"^#" ""))
+
+(def bg-ansi
+  (let [hex (theme-hex :fzf/bg)
+        r   (Long/parseLong (subs hex 0 2) 16)
+        g   (Long/parseLong (subs hex 2 4) 16)
+        b   (Long/parseLong (subs hex 4 6) 16)]
+    (str "\u001b[38;2;" r ";" g ";" b "m")))
+
+(defn read-mru []
+  (if (fs/exists? mru-file)
+    (str/split-lines (slurp (str mru-file)))
+    []))
+
+(defn write-mru [display]
+  (fs/create-dirs (fs/parent mru-file))
+  (let [updated (into [display] (remove #{display} (read-mru)))]
+    (spit (str mru-file) (str/join "\n" (take 50 updated)))))
+
+(defn collect-entries []
+  (let [parsed  (->> desktop-dirs
+                     (filter fs/directory?)
+                     (mapcat #(fs/glob % "*.desktop"))
+                     (map parse-desktop-file)
+                     (filter some?))
+        dedup   (fn [es]
+                  (:entries (reduce (fn [{:keys [seen entries]} e]
+                                      (if (seen (:display e))
+                                        {:seen seen :entries entries}
+                                        {:seen (conj seen (:display e)) :entries (conj entries e)}))
+                                    {:seen #{} :entries []}
+                                    es)))
+        defaults (dedup (map first parsed))
+        actions  (dedup (mapcat rest parsed))
+        mru      (read-mru)
+        mru-set  (set mru)
+        order    (fn [es]
+                   (concat (keep (into {} (map (juxt :display identity) es)) mru)
+                           (sort-by #(str/lower-case (:display %))
+                                    (remove #(mru-set (:display %)) es))))]
+    {:defaults (order defaults)
+     :all      (order actions)}))
+
+(defn fmt-entries [entries]
+  (str/join "\n"
+    (map #(str (:display %)
+               "\t" (str bg-ansi (:keywords % "") "\u001b[0m")
+               "\t" (:exec %)
+               "\t" (:terminal %)
+               "\t" (:icon % "")
+               "\t" (:desc % ""))
+         entries)))
+
+(defn write-tmp [content]
+  (let [f (fs/create-temp-file {:prefix "app-launcher-" :suffix ".txt"})]
+    (spit (str f) content)
+    (str f)))
+
+(defn write-toggle-script [state-file default-file all-file]
+  (let [f (fs/create-temp-file {:prefix "app-launcher-toggle-" :suffix ".sh"})]
+    (spit (str f) (str "#!/bin/sh\n"
+                       "if [ -f " state-file " ]; then\n"
+                       "  rm " state-file "\n"
+                       "  printf 'reload(cat " default-file ")+change-prompt(  )'\n"
+                       "else\n"
+                       "  touch " state-file "\n"
+                       "  printf 'reload(cat " all-file ")+change-prompt(actions  )'\n"
+                       "fi\n"))
+    (fs/set-posix-file-permissions f "rwxr-xr-x")
+    (str f)))
+
+(defn run-fzf [{:keys [defaults all]}]
+  (let [default-file  (write-tmp (fmt-entries defaults))
+        all-file      (write-tmp (fmt-entries all))
+        state-file    (str (fs/temp-dir) "/app-launcher-state-" (System/currentTimeMillis))
+        toggle-script (write-toggle-script state-file default-file all-file)
+        result        (proc/sh {:in (fmt-entries defaults) :continue true}
+                               "fzf"
+                               "--ansi" "--with-nth=1,2" "--delimiter=\t" "--accept-nth=1,3,4,5,6"
+                               (str "--color=bg:#"     (theme-hex :fzf/bg)
+                                    ",bg+:#"           (theme-hex :fzf/bg+)
+                                    ",fg:#"            (theme-hex :fzf/fg)
+                                    ",fg+:#"           (theme-hex :fzf/fg+)
+                                    ",hl:#"            (theme-hex :fzf/hl)
+                                    ",hl+:#"           (theme-hex :fzf/hl+)
+                                    ",info:#"          (theme-hex :fzf/info)
+                                    ",prompt:#"        (theme-hex :fzf/prompt)
+                                    ",pointer:#"       (theme-hex :fzf/pointer)
+                                    ",marker:#"        (theme-hex :fzf/marker)
+                                    ",spinner:#"       (theme-hex :fzf/spinner)
+                                    ",header:#"        (theme-hex :fzf/header)
+                                    ",border:#"        (theme-hex :fzf/border)
+                                    ",separator:#"     (theme-hex :fzf/separator)
+                                    ",gutter:#"        (theme-hex :fzf/gutter))
+                               "--scheme=history" "--no-sort" "--layout=reverse" 
+                               "--prompt=  " "--height=100%"
+                               "--no-border"
+                               "--preview=launcha-preview {}"
+                               (let [cols  (or (some-> (System/getenv "COLUMNS") parse-long) 0)
+                                     lines (or (some-> (System/getenv "LINES")   parse-long) 1)]
+                                 (if (> cols lines)
+                                   "--preview-window=right:25%:wrap"
+                                   "--preview-window=bottom:25%:wrap"))
+                               (str "--bind=ctrl-a:transform(" toggle-script ")"))]
+    (run! #(fs/delete-if-exists (fs/path %)) [default-file all-file state-file toggle-script])
+    (when (zero? (:exit result))
+      (let [[display exec terminal] (str/split (str/trim (:out result)) #"\t" 4)]
+        {:display  display
+         :exec     exec
+         :terminal (= terminal "true")}))))
+
+(defn unit-name [display]
+  (let [sanitized (-> display
+                      str/lower-case
+                      (str/replace #"[^a-z0-9]+" "-")
+                      (str/replace #"^-+|-+$" ""))]
+    (str "app-" sanitized "-" (System/currentTimeMillis))))
+
+(defn launch [{:keys [display exec terminal]}]
+  (let [exec-str (strip-field-codes exec)]
+    (if terminal
+      (proc/exec ["sh" "-c" exec-str])
+      (proc/exec ["systemd-run" "--user" "--collect"
+                  (str "--unit=" (unit-name display))
+                  "--" "sh" "-c" exec-str]))))
+
+(print "\033]2;launcha\007")
+(flush)
+
+(when-let [selection (run-fzf (collect-entries))]
+  (write-mru (:display selection))
+  (launch selection))

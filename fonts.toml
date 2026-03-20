@@ -1,0 +1,19 @@
+[terminal]
+family      = "Iosevka Term"
+size        = 12.0
+style_light = "Light"
+
+[terminal.postscript]
+regular     = "Iosevka-Term-Light"
+bold        = "Iosevka-Term"
+italic      = "Iosevka-Term-Light-Italic"
+bold_italic = "Iosevka-Term-Italic"
+
+[fallbacks]
+fonts = ["Fira Code", "Noto Mono", "Liberation Mono"]
+
+[separators]
+# Major: between objects of different types (e.g. workspace vs tab list)
+major = "·"
+# Minor: within a list (e.g. between tabs)
+minor = "·"

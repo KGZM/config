@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Gruvbox"
+    :metadata.theme/name "gruvbox"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0d1011"
+    :base1 "#1d2021"
+    :base2 "#282828"
+    :base3 "#3c3836"
+    :base4 "#665c54"
+    :base5 "#7c6f64"
+    :base6 "#928374"
+    :base7 "#d5c4a1"
+    :base8 "#fbf1c7"
+    :bg "#282828"
+    :bg-alt "#1d2021"
+    :blue "#83a598"
+    :cyan "#8ec07c"
+    :dark-blue "#458588"
+    :dark-cyan "#689d6a"
+    :fg "#ebdbb2"
+    :fg-alt "#d5c4a1"
+    :green "#b8bb26"
+    :grey "#928374"
+    :magenta "#b16286"
+    :orange "#fe8019"
+    :red "#fb4934"
+    :teal "#8ec07c"
+    :violet "#d3869b"
+    :yellow "#fabd2f"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/cyan :teal
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :grey
+    :syntax/constant :violet
+    :syntax/doc-comment "#dfd2b8"
+    :syntax/function :green
+    :syntax/keyword :red
+    :syntax/method :green
+    :syntax/number :violet
+    :syntax/operator :fg
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable :blue
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus "#504945"
+    :ui/border-inactive :base3
+    :ui/cursor-bg :yellow
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :orange
+    :ui/isearch-fg :base0
+    :ui/line-number-current-fg :yellow
+    :ui/line-number-fg :base5
+    :ui/link :violet
+    :ui/match :orange
+    :ui/modeline-bg "#504945"
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg "#dfd2b8"
+    :ui/modeline-fg-alt :base4
+    :ui/region "#504945"
+    :ui/search-dim-bg :yellow
+    :ui/selection-bg "#504945"
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#9c9e20"
+    :ui/vc-deleted "#d53e2c"
+    :ui/vc-modified "#78a369"
+    :ui/warning :yellow
+  }

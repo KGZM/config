@@ -1,0 +1,36 @@
+# Containerfile template for toolbox-style Quadlet containers.
+# Reference from a .build unit:
+#   [Build]
+#   ImageTag=myenv
+#   File=%h/config/unbox/templates/Containerfile.quadlet
+#   SetWorkingDirectory=unit
+
+FROM fedora:latest
+
+ARG USERNAME=user
+ARG HOSTNAME=dev
+
+RUN dnf install -y \
+        tini \
+        fish \
+    && dnf clean all
+
+RUN useradd -m -s /usr/bin/fish $USERNAME \
+    && echo "$HOSTNAME" > /etc/hostname
+
+# Inline entrypoint — derives username from $HOME (e.g. /var/home/kgzm → kgzm)
+# and drops from root to that user before execing tini.
+RUN cat > /usr/local/bin/entrypoint <<'EOF'
+#!/bin/bash
+set -e
+TARGET_USER="${TARGET_USER:-$(basename "$HOME")}"
+if ! id "$TARGET_USER" &>/dev/null 2>&1; then
+    usermod -l "$TARGET_USER" user
+    groupmod -n "$TARGET_USER" user 2>/dev/null || true
+fi
+exec /usr/bin/tini -- runuser -u "$TARGET_USER" -- "$@"
+EOF
+RUN chmod +x /usr/local/bin/entrypoint
+
+ENTRYPOINT ["/usr/local/bin/entrypoint"]
+CMD ["sleep", "infinity"]

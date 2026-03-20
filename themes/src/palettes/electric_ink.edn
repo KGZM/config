@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Electric Ink - Deep Obsidian with High-Chroma Accents"
+    :metadata.theme/name "electric-ink"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0  "#08080a" ;; Near black ink
+    :base1  "#121217" ;; Deep obsidian
+    :base2  "#1c1c24" ;; Dark grey-blue
+    :base3  "#2a2a35" ;; Medium grey
+    :base4  "#454558" ;; Muted slate
+    :base5  "#62627a" ;; Soft lavender-grey
+    :base6  "#8f8fa3" ;; Silver
+    :base7  "#99ffcc" ;; Electric Seafoam (Success/Added)
+    :base8  "#ff5588" ;; Electric Rose (Error/Deleted)
+    :base9  "#7799ff" ;; Soft Neon Blue (Info/Links)
+    :base10 "#ffffff" ;; Pure highlight
+
+    :bg      :base0
+    :bg-alt  :base1
+    :fg      :base6
+    :fg-alt  :base4
+
+    ;; Semantic Overrides for the schema
+    :grey    :base4
+    :red     :base8
+    :orange  "#ff9966"
+    :yellow  "#ffee99"
+    :green   :base7
+    :blue    :base9
+    :magenta "#cc99ff"
+    :violet  "#bb99ff"
+    :cyan    "#99ffee"
+    :teal    "#66ffcc"
+    :dark-cyan :cyan
+    :dark-blue :blue
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/black          :bg
+    :terminal/red            :red
+    :terminal/green          :green
+    :terminal/yellow         :yellow
+    :terminal/blue           :blue
+    :terminal/magenta        :magenta
+    :terminal/cyan           :cyan
+    :terminal/white          :fg
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin   :magenta
+    :syntax/comment   :base5
+    :syntax/constant  :orange
+    :syntax/function  :cyan
+    :syntax/keyword   :violet
+    :syntax/number    :orange
+    :syntax/operator  :base9
+    :syntax/string    :green
+    :syntax/variable  :base10
+
+    ;; ── UI (Leveraging your Schema fallbacks) ─────────────────────────
+    :ui/bg                    :bg
+    :ui/bg-alt                :bg-alt
+    :ui/border-focus          :base9
+    :ui/border-inactive       :base2
+    :ui/cursor-bg             :base7  ;; Bright seafoam cursor
+    :ui/cursor-fg             :bg
+    :ui/error                 :red
+    :ui/fg                    :fg
+    :ui/highlight             :base2
+    :ui/line-number-current-fg :base10
+    :ui/line-number-fg        :base3
+    :ui/link                  :blue
+    :ui/selection-bg          :base3
+    :ui/selection-fg          :base10
+    :ui/success               :green
+    :ui/warning               :yellow
+}

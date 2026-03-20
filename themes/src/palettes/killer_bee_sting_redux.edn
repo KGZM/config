@@ -1,0 +1,98 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Killer Bee Sting Redux - Spectral Shift & Multi-Core Venom"
+    :metadata.theme/name "killer-bee-sting-redux"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#000000" ;; Void
+    :base1 "#050508" ;; Oily Depth
+    :base2 "#1a1a00" ;; Sickly Yellow-Black
+    :base3 "#333300" ;; Dark Amber
+    :base4 "#ff0095" ;; STING (Hot Pink)
+    :base5 "#00f0ff" ;; HIGH VOLTAGE (Cyan)
+    :base6 "#faff00" ;; WING (Bright Yellow)
+    :base7 "#c8cc00" ;; Dim Yellow
+    :base8 "#ffffff" ;; Pure Light
+
+    :bg "#000000"
+    :bg-alt "#0a0a0f"
+    :fg "#faff00"
+    :fg-alt "#00f0ff"
+
+    ;; Indecent color mapping
+    :blue "#ff0095"
+    :cyan "#faff00"
+    :dark-blue "#1a1a5a"
+    :dark-cyan "#006666"
+    :green "#00ff00"
+    :grey "#333333"
+    :magenta "#ff5500"
+    :orange "#00f0ff"
+    :red "#ff0000"
+    :teal "#00ffaa"
+    :violet "#9d00ff"
+    :yellow "#ffffff"
+
+    ;; ── Application Overrides (The Redux Shift) ──────────────────────
+    ;; Each app gets a unique dark tint to its background
+    :emacs/bg "#0a040d"             ;; Deep Violet Shift
+    :emacs.face.org-block/background "#0f0614"
+    :emacs.face.hl-line/background  "#14081c"
+
+    :kitty/background "#000a0a"      ;; Deep Teal Shift
+    :kitty/inactive-tab-bg "#000505"
+
+    :nvim.Normal/bg "#0d0d00"        ;; Deep Yellow/Amber Shift
+    :nvim.NormalNC/bg "#0d0d00"
+    :nvim.NormalFloat/bg "#1a1a00"
+
+    :scroll/bg "#0d0000"            ;; Deep Red Shift
+    :scroll/wallpaper "#050000"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base3
+    :syntax/constant :blue
+    :syntax/doc-comment :base2
+    :syntax/function :cyan
+    :syntax/keyword :red
+    :syntax/method :green
+    :syntax/number :magenta
+    :syntax/operator :fg
+    :syntax/string :teal
+    :syntax/type :violet
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :cyan
+    :ui/border-inactive :base1
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base2
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :blue
+    :ui/line-number-fg :base3
+    :ui/link :orange
+    :ui/match :magenta
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive :base0
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base3
+    :ui/region :base2
+    :ui/search-dim-bg :base1
+    :ui/selection-bg :base3
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :blue
+    :ui/warning :magenta
+  }

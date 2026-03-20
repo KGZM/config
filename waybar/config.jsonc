@@ -1,0 +1,182 @@
+// vim: ft=jsonc
+{
+    "layer": "top",
+    "position": "top",
+    "spacing": 0,
+    "height": 0,
+    "exclusive": true,
+
+    "modules-left": [
+        "custom/label#workspace",
+        "sway/workspaces",
+        "custom/sep",
+        "custom/label#window",
+        "sway/window"
+    ],
+    "modules-center": [
+        "tray"
+    ],
+    "modules-right": [
+        "custom/label#cpu",
+        "power-profiles-daemon",
+        "custom/sep#temp",
+        "custom/label#temp",
+        "temperature",
+        "custom/sep#lux",
+        "custom/label#lux",
+        "backlight",
+        "custom/sep#vol",
+        "custom/label#vol",
+        "pulseaudio",
+        "custom/sep#bat",
+        "custom/label#bat",
+        "battery",
+        "custom/sep#date",
+        "custom/label#date",
+        "clock#date",
+        "custom/sep#time",
+        "custom/label#time",
+        "clock#time"
+    ],
+
+    // ── Left ────────────────────────────────────────────────────────────────
+
+    "custom/label#workspace": {
+        "format": "zone",
+        "tooltip": false
+    },
+    "sway/workspaces": {
+        "current-only": true,
+        "format": "{name}",
+        "disable-scroll": true
+    },
+
+    "custom/sep": {
+        "format": "·",
+        "tooltip": false
+    },
+
+    "custom/label#window": {
+        "format": "prog",
+        "tooltip": false
+    },
+
+    "sway/window": {
+        "format": "{}",
+        "max-length": 80
+    },
+
+    "tray": {
+        "spacing": 6
+    },
+
+    // ── Right ───────────────────────────────────────────────────────────────
+
+    "custom/label#cpu": {
+        "format": "mode ",
+        "tooltip": false
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "format-icons": {
+            "default":     "10",
+            "power-saver": "01",
+            "balanced":    "10",
+            "performance": "11"
+        },
+        "tooltip": false
+    },
+
+    "custom/sep#temp": { "format": "·", "tooltip": false },
+
+    "custom/label#temp": {
+        "format": "rads ",
+        "tooltip": false
+    },
+
+    "temperature": {
+        "format": "{temperatureC}",
+        "critical-threshold": 90,
+        "tooltip": false
+    },
+
+    "custom/sep#lux": { "format": "·", "tooltip": false },
+
+    "custom/label#lux": {
+        "format": "flux ",
+        "on-scroll-up":   "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-",
+        "tooltip": false
+    },
+
+    "backlight": {
+        "format": "{percent}",
+        "on-scroll-up":   "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-",
+        "tooltip": false
+    },
+
+    "custom/sep#vol": { "format": "·", "tooltip": false },
+
+    "custom/label#vol": {
+        "format": "gain ",
+        "on-scroll-up":   "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+        "on-click":       "pavucontrol",
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{volume}",
+        "format-muted": "---",
+        "on-scroll-up":   "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+        "on-click": "pavucontrol",
+        "tooltip": false
+    },
+
+    "custom/sep#bat": { "format": "·", "tooltip": false },
+
+    "custom/label#bat": {
+        "format": "cell ",
+        "tooltip": false
+    },
+
+    "battery": {
+        "format": "-{capacity}",
+        "format-time": "{H}{m}",
+        "format-plugged": "={capacity}",
+        "format-charging": "+{capacity}",
+        "format-alt": "{time}",
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "tooltip": false
+    },
+
+    "custom/sep#date": { "format": "·", "tooltip": false },
+
+    "custom/label#date": {
+        "format": "slot ",
+        "tooltip": false
+    },
+
+    "clock#date": {
+        "format": "{:%m%d}",
+        "tooltip": false
+    },
+
+    "custom/sep#time": { "format": "·", "tooltip": false },
+
+    "custom/label#time": {
+        "format": "tick ",
+        "tooltip": false
+    },
+
+    "clock#time": {
+        "format": "{:%I%M} ",
+        "tooltip": false
+    }
+}

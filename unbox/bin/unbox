@@ -1,0 +1,103 @@
+#!/bin/bash
+set -euo pipefail
+
+# unbox: A toolbox-like runner for arbitrary podman containers.
+
+TEMPLATE_DIR="${HOME}/.local/share/unbox/templates"
+SYSTEMD_DIR="${HOME}/.config/containers/systemd"
+CONTAINER_STORAGE="${HOME}/containers"
+
+usage() {
+    echo "Usage: unbox [run|enter|init] <container> [args...]" >&2
+    echo ""
+    echo "Commands:"
+    echo "  run <container> <cmd>  Run a command in the container"
+    echo "  enter <container>      Open a shell in the container"
+    echo "  init <container>       Scaffold a new Quadlet container"
+    echo ""
+    echo "Options for init:"
+    echo "  --image                Also scaffold a .image build template"
+    exit 1
+}
+
+if [ $# -lt 1 ]; then
+    usage
+fi
+
+command="$1"
+shift
+
+ensure_started() {
+    local container="$1"
+    if [ "$(podman inspect -f '{{.State.Running}}' "$container" 2>/dev/null)" != "true" ]; then
+        if systemctl --user list-units --all | grep -q "${container}.service"; then
+            echo "Starting ${container}.service via systemd..." >&2
+            systemctl --user start "${container}.service"
+        else
+            echo "Starting container '$container' via podman..." >&2
+            podman start "$container" >/dev/null || {
+                echo "Error: Could not start container '$container'." >&2
+                exit 1
+            }
+        fi
+    fi
+}
+
+case "$command" in
+    init)
+        if [ $# -lt 1 ]; then usage; fi
+        container="$1"
+        shift
+        
+        echo "Scaffolding unbox environment: $container"
+        
+        # 1. Create storage directory
+        mkdir -p "$CONTAINER_STORAGE/$container"
+        
+        # 2. Copy .container template
+        mkdir -p "$SYSTEMD_DIR"
+        if [ ! -f "$SYSTEMD_DIR/$container.container" ]; then
+            cp "$TEMPLATE_DIR/quadlet.container" "$SYSTEMD_DIR/$container.container"
+            echo "Created $SYSTEMD_DIR/$container.container"
+        else
+            echo "Skip: $container.container already exists."
+        fi
+        
+        # 3. Optional .image template
+        if [[ "$*" == *"--image"* ]]; then
+            if [ ! -f "$SYSTEMD_DIR/$container.image" ]; then
+                cp "$TEMPLATE_DIR/quadlet.image" "$SYSTEMD_DIR/$container.image"
+                echo "Created $SYSTEMD_DIR/$container.image"
+                mkdir -p "$HOME/config/unbox/build/$container"
+            else
+                echo "Skip: $container.image already exists."
+            fi
+        fi
+        
+        echo "Done. Edit the templates in $SYSTEMD_DIR and run 'systemctl --user daemon-reload'."
+        ;;
+
+    run)
+        if [ $# -lt 2 ]; then usage; fi
+        container="$1"
+        shift
+        ensure_started "$container"
+        INTERACTIVE=""
+        [ -t 0 ] && INTERACTIVE="-it"
+        exec podman exec $INTERACTIVE --user "$(id -un)" --env-file <(env) -e "TERM=$TERM" --workdir "$PWD" "$container" "$@"
+        ;;
+
+    enter)
+        if [ $# -lt 1 ]; then usage; fi
+        container="$1"
+        ensure_started "$container"
+        INTERACTIVE=""
+        [ -t 0 ] && INTERACTIVE="-it"
+        SHELL_CMD=$(podman exec "$container" sh -c 'command -v fish || command -v bash || echo /bin/sh')
+        exec podman exec $INTERACTIVE --user "$(id -un)" --env-file <(env) -e "TERM=$TERM" --workdir "$PWD" "$container" "$SHELL_CMD"
+        ;;
+
+    *)
+        usage
+        ;;
+esac

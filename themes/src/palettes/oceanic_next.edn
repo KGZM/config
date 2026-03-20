@@ -1,0 +1,80 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Oceanic Next"
+    :metadata.theme/name "oceanic-next"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1B2B34"
+    :base1 "#343D46"
+    :base2 "#4F5B66"
+    :base3 "#65737E"
+    :base4 "#A7ADBA"
+    :base5 "#C0C5CE"
+    :base6 "#CDD3DE"
+    :base7 "#D8DEE9"
+    :base8 "#D8DEE9"
+    :bg "#1B2B34"
+    :bg-alt "#14232D"
+    :blue "#6699CC"
+    :cyan "#5FB3B3"
+    :dark-blue "#6699CC"
+    :dark-cyan "#5FB3B3"
+    :fg "#D8DEE9"
+    :fg-alt "#CDD3DE"
+    :green "#99C794"
+    :grey "#A7ADBA"
+    :magenta "#E27E8D"
+    :orange "#F99157"
+    :red "#EC5f67"
+    :teal "#5FB3B3"
+    :violet "#C594C5"
+    :yellow "#FAC863"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg
+    :terminal/cyan :teal
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :red
+    :syntax/comment :base3
+    :syntax/constant :orange
+    :syntax/doc-comment "#8b969e"
+    :syntax/function :blue
+    :syntax/keyword :violet
+    :syntax/method :blue
+    :syntax/number :orange
+    :syntax/operator :teal
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable :orange
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base2
+    :ui/border-inactive :base3
+    :ui/cursor-bg :yellow
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :yellow
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link :yellow
+    :ui/match :orange
+    :ui/modeline-bg "#121f28"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base2
+    :ui/search-dim-bg "#ae8b45"
+    :ui/selection-bg :base2
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

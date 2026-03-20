@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Winter Is Coming Light"
+    :metadata.theme/name "winter-is-coming-light"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#ffffff"
+    :base1 "#dee4eb"
+    :base2 "#bec9d7"
+    :base3 "#9fafc4"
+    :base4 "#8195b0"
+    :base5 "#637c9d"
+    :base6 "#476389"
+    :base7 "#2b4c76"
+    :base8 "#0d3463"
+    :bg "#ffffff"
+    :bg-alt "#eff2ef"
+    :blue "#2f86d2"
+    :cyan "#219fd5"
+    :dark-blue "#174781"
+    :dark-cyan "#03648a"
+    :fg "#1857a4"
+    :fg-alt "#236ebf"
+    :green "#357b42"
+    :grey "#8195b0"
+    :magenta "#dc3eb7"
+    :orange "#fa841d"
+    :red "#ef5350"
+    :teal "#2b8c82"
+    :violet "#a44185"
+    :yellow "#f7ecb5"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :magenta
+    :syntax/comment :grey
+    :syntax/constant :blue
+    :syntax/doc-comment "#60a8a1"
+    :syntax/function :magenta
+    :syntax/keyword :cyan
+    :syntax/method :blue
+    :syntax/number :red
+    :syntax/operator :cyan
+    :syntax/string :violet
+    :syntax/type :magenta
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :yellow
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg "#cccccc"
+    :ui/line-number-fg "#cccccc"
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg :bg-alt
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region "#cbcdcb"
+    :ui/search-dim-bg "#205d93"
+    :ui/selection-bg :yellow
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :orange
+  }

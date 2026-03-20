@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Elden Lord — Erdtree gold over ash and ruin"
+    :metadata.theme/name "elden-lord"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0B0A08"
+    :base1 "#110F0B"
+    :base2 "#1A1713"
+    :base3 "#242019"
+    :base4 "#302A22"
+    :base5 "#43382D"
+    :base6 "#5E5044"
+    :base7 "#8C7E6A"
+    :base8 "#C4B898"
+    :bg "#0C0A07"
+    :bg-alt "#0F0D0A"
+    :blue "#3860A8"
+    :cyan "#3A9880"
+    :dark-blue "#182240"
+    :dark-cyan "#1E4038"
+    :fg "#DDD0B0"
+    :fg-alt "#8A7E68"
+    :green "#588040"
+    :grey "#3A3228"
+    :magenta "#903858"
+    :orange "#C05820"
+    :red "#C03030"
+    :teal "#286858"
+    :violet "#5840A0"
+    :yellow "#C8A030"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment "#4A4238"
+    :syntax/constant :yellow
+    :syntax/doc-comment "#6A5E50"
+    :syntax/function :cyan
+    :syntax/keyword :yellow
+    :syntax/method :cyan
+    :syntax/number :orange
+    :syntax/operator :violet
+    :syntax/string :teal
+    :syntax/type :blue
+    :syntax/variable "#C8BCAA"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :yellow
+    :ui/border-inactive :base3
+    :ui/cursor-bg :yellow
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :yellow
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg :grey
+    :ui/link :cyan
+    :ui/match :yellow
+    :ui/modeline-bg "#1A1610"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base6
+    :ui/region "#242018"
+    :ui/search-dim-bg "#2A2010"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :yellow
+    :ui/warning :orange
+  }

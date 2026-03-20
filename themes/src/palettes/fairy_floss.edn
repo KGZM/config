@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Fairy Floss"
+    :metadata.theme/name "fairy-floss"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#464258"
+    :base1 "#514C66"
+    :base2 "#6A6483"
+    :base3 "#9673D3"
+    :base4 "#A0A0C0"
+    :base5 "#B8A2CE"
+    :base6 "#726C8A"
+    :base7 "#5B576C"
+    :base8 "#716799"
+    :bg "#5a5475"
+    :bg-alt "#343145"
+    :blue "#55b3cc"
+    :cyan "#96CBFE"
+    :dark-blue "#167be2"
+    :dark-cyan "#204052"
+    :fg "#F8F8F0"
+    :fg-alt "#B5B2Bd"
+    :green "#C2FFDF"
+    :grey "#656565"
+    :magenta "#FFB8D1"
+    :orange "#E6C000"
+    :red "#CC6666"
+    :teal "#8295D6"
+    :violet "#C5A3FF"
+    :yellow "#FFEA00"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :orange
+    :syntax/constant :violet
+    :syntax/doc-comment :violet
+    :syntax/function :green
+    :syntax/keyword :cyan
+    :syntax/method :green
+    :syntax/number :violet
+    :syntax/operator :orange
+    :syntax/string :yellow
+    :syntax/type :cyan
+    :syntax/variable :magenta
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :violet
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :violet
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base4
+    :ui/link :violet
+    :ui/match :orange
+    :ui/modeline-bg "#4c4763"
+    :ui/modeline-bg-inactive "#514b69"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base0
+    :ui/search-dim-bg "#8972b2"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

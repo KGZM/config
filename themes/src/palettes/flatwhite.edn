@@ -1,0 +1,82 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Flatwhite"
+    :metadata.theme/name "flatwhite"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#f1ece4"
+    :base1 "#e4ddd2"
+    :base2 "#dcd3c6"
+    :base3 "#b9a992"
+    :base4 "#93836c"
+    :base5 "#605a52"
+    :base6 "#202328"
+    :base7 "#1c1f24"
+    :base8 "#1b2229"
+    :bg "#f7f3ee"
+    :bg-alt "#f1ece4"
+    :blue "#7382a0"
+    :cyan "#5f8c7d"
+    :dark-blue "#7382a0"
+    :dark-cyan "#5f8c7d"
+    :fg "#605a52"
+    :fg-alt "#93836c"
+    :green "#81895d"
+    :grey "#b9a992"
+    :magenta "#9c739c"
+    :orange "#957f5f"
+    :red "#955f5f"
+    :teal "#5f8c7d"
+    :violet "#9c739c"
+    :yellow "#957f5f"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-magenta :magenta
+    :terminal/bright-yellow :orange
+    :terminal/cyan :teal
+    :terminal/yellow :orange
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :magenta
+    :syntax/comment :grey
+    :syntax/constant :magenta
+    :syntax/doc-comment "#9d8f7c"
+    :syntax/function :magenta
+    :syntax/keyword :red
+    :syntax/method :teal
+    :syntax/number :orange
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :orange
+    :syntax/variable "#634963"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :blue
+    :ui/border-inactive :grey
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :grey
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base8
+    :ui/line-number-fg "#a39582"
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg :base1
+    :ui/modeline-bg-inactive "#dedad6"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :fg-alt
+    :ui/region "#d8d4cd"
+    :ui/search-dim-bg "#e8e4ff"
+    :ui/selection-bg :blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :orange
+  }

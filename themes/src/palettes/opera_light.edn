@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Opera Light"
+    :metadata.theme/name "opera-light"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#fafafa"
+    :base1 "#f5f5f5"
+    :base2 "#eeeeee"
+    :base3 "#e0e0e0"
+    :base4 "#bdbdbd"
+    :base5 "#9e9e9e"
+    :base6 "#757575"
+    :base7 "#616161"
+    :base8 "#424242"
+    :bg "#fafafa"
+    :bg-alt "#eeeeee"
+    :blue "#3b6ea8"
+    :cyan "#398eac"
+    :dark-blue "#5272AF"
+    :dark-cyan "#2c7088"
+    :fg "#2a2a2a"
+    :fg-alt "#454545"
+    :green "#4f894c"
+    :grey "#bdbdbd"
+    :magenta "#97365b"
+    :orange "#ac4426"
+    :red "#99324b"
+    :teal "#29838d"
+    :violet "#842879"
+    :yellow "#9a7500"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :teal
+    :syntax/comment "#b1b1b1"
+    :syntax/constant :magenta
+    :syntax/doc-comment "#b6b6b6"
+    :syntax/function :teal
+    :syntax/keyword :blue
+    :syntax/method :teal
+    :syntax/number :magenta
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :yellow
+    :syntax/variable "#cb9aad"
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :fg-alt
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#d6d6d6"
+    :ui/modeline-bg-inactive :bg-alt
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :grey
+    :ui/search-dim-bg "#c0cfe1"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

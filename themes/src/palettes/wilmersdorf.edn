@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Wilmersdorf"
+    :metadata.theme/name "wilmersdorf"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#222228"
+    :base1 "#282b33"
+    :base2 "#34373e"
+    :base3 "#41454b"
+    :base4 "#515462"
+    :base5 "#888395"
+    :base6 "#929292"
+    :base7 "#727269"
+    :base8 "#eceff4"
+    :bg "#282b33"
+    :bg-alt "#1f2024"
+    :blue "#819cd6"
+    :cyan "#7289bc"
+    :dark-blue "#616c96"
+    :dark-cyan "#6e7899"
+    :fg "#c6c6c6"
+    :fg-alt "#c9d9ff"
+    :green "#5b94ab"
+    :grey "#515462"
+    :magenta "#a6c1e0"
+    :orange "#a6c1e0"
+    :red "#e1c1ee"
+    :teal "#7ebebd"
+    :violet "#b0a2e7"
+    :yellow "#cfcf9c"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/magenta :orange
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :teal
+    :syntax/comment :dark-cyan
+    :syntax/constant :orange
+    :syntax/doc-comment "#9299b2"
+    :syntax/function :teal
+    :syntax/keyword :blue
+    :syntax/method :cyan
+    :syntax/number :orange
+    :syntax/operator :blue
+    :syntax/string :green
+    :syntax/type :violet
+    :syntax/variable :orange
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :grey
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#24262d"
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base3
+    :ui/search-dim-bg "#5a6d95"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

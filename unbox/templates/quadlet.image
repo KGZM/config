@@ -1,0 +1,45 @@
+# Quadlet Template for Building Container Images
+# Copy to ~/.config/containers/systemd/<name>.image, then:
+#   systemctl --user daemon-reload && systemctl --user start <name>-image.service
+#
+# The resulting image is tagged as %N and can be referenced in a .container
+# file with Image=%N. Quadlet rebuilds it automatically when the service is
+# started (e.g. on login via WantedBy=default.target).
+
+[Unit]
+Description=Build Image: %N
+
+[Image]
+# The tag applied to the built image. Reference it in a .container file
+# with Image=%N (Quadlet resolves %N to the unit name without extension).
+ImageName=%N
+
+# --- METHOD 1: CONTAINERFILE (Declarative) ---
+# Point BuildContext at the directory containing your Containerfile.
+# Quadlet looks for "Containerfile" or "Dockerfile" inside that path.
+# BuildContext=%h/config/unbox/build/%N
+
+# Or point File directly at a specific Containerfile path:
+# File=%h/config/unbox/build/%N/Containerfile
+
+# --- METHOD 2: BUILDAH SCRIPT (Imperative) ---
+# Use for builds that need shell logic, dynamic package lists, or multi-stage
+# steps that are awkward to express in a Containerfile. The script must be
+# executable and drive the build with 'buildah' commands.
+# Exec=%h/config/unbox/build/%N/build.sh
+
+# --- BUILD OPTIONS ---
+# Force a target architecture (useful for cross-building on x86 for ARM, etc.)
+# Arch=amd64
+
+# Additional tags applied alongside ImageName
+# Tag=latest
+# Tag=stable
+
+# Environment variables available during the build (e.g. version pins)
+# Environment=KEY=VALUE
+
+[Install]
+# Rebuild/verify the image on every login so containers always have a
+# fresh base before they start.
+WantedBy=default.target

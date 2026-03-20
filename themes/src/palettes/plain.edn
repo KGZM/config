@@ -1,0 +1,90 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Plain"
+    :metadata.theme/name "plain"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#969896"
+    :base1 "#f1f3f5"
+    :base2 "#444444"
+    :base3 "#cccccc"
+    :base4 "#e7e7e7"
+    :base5 "#c5c8c6"
+    :base6 "#fafafa"
+    :base7 "#dfdfdf"
+    :base8 "#fafafa"
+    :bg "#ffffff"
+    :bg-alt "#f3f3f3"
+    :blue "#282a2e"
+    :cyan "#282a2e"
+    :dark-blue "#282a2e"
+    :dark-cyan "#282a2e"
+    :fg "#282a2e"
+    :fg-alt "#48494d"
+    :green "#282a2e"
+    :grey "#282a2e"
+    :magenta "#282a2e"
+    :orange "#282a2e"
+    :red "#282a2e"
+    :teal "#282a2e"
+    :violet "#282a2e"
+    :yellow "#282a2e"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/blue :red
+    :terminal/bright-black :red
+    :terminal/bright-blue :red
+    :terminal/bright-cyan :red
+    :terminal/bright-green :red
+    :terminal/bright-magenta :red
+    :terminal/bright-yellow :red
+    :terminal/cyan :red
+    :terminal/green :red
+    :terminal/magenta :red
+    :terminal/white :red
+    :terminal/yellow :red
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :base0
+    :syntax/comment :base5
+    :syntax/constant :base0
+    :syntax/doc-comment :base5
+    :syntax/function :red
+    :syntax/keyword :red
+    :syntax/method :red
+    :syntax/number :base0
+    :syntax/operator :red
+    :syntax/string :base0
+    :syntax/type :red
+    :syntax/variable :base0
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base1
+    :ui/border-inactive :base3
+    :ui/cursor-bg :base2
+    :ui/cursor-fg :bg
+    :ui/error "#a91012"
+    :ui/fg :red
+    :ui/highlight :base3
+    :ui/isearch-bg :base2
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base2
+    :ui/line-number-fg :base3
+    :ui/link :base2
+    :ui/match :red
+    :ui/modeline-bg "#cecece"
+    :ui/modeline-bg-inactive "#dadada"
+    :ui/modeline-fg :red
+    :ui/modeline-fg-alt "#8d8d8d"
+    :ui/region :base4
+    :ui/search-dim-bg "#2f2f2f"
+    :ui/selection-bg :base1
+    :ui/selection-fg :red
+    :ui/success :red
+    :ui/vc-added "#bebfc0"
+    :ui/vc-deleted :base2
+    :ui/vc-modified :base5
+    :ui/warning :base2
+  }

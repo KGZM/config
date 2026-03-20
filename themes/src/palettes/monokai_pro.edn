@@ -1,0 +1,81 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Monokai Pro"
+    :metadata.theme/name "monokai-pro"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#19181A"
+    :base1 "#1B1B1B"
+    :base2 "#212122"
+    :base3 "#2B2B2B"
+    :base4 "#383539"
+    :base5 "#4C4A4D"
+    :base6 "#727072"
+    :base7 "#c1c0c0"
+    :base8 "#FCFCFA"
+    :bg "#2D2A2E"
+    :bg-alt "#221F22"
+    :blue "#78DCE8"
+    :cyan "#78DCE8"
+    :dark-blue "#81A2BE"
+    :dark-cyan "#81A2BE"
+    :fg "#FCFCFA"
+    :fg-alt "#939293"
+    :green "#A9DC76"
+    :grey "#727072"
+    :magenta "#FF6188"
+    :orange "#FC9867"
+    :red "#CC6666"
+    :teal "#A9DC76"
+    :violet "#AB9DF2"
+    :yellow "#FFD866"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-cyan :green
+    :terminal/bright-white :fg
+    :terminal/cyan :blue
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :grey
+    :syntax/constant :violet
+    :syntax/doc-comment :yellow
+    :syntax/function :green
+    :syntax/keyword :magenta
+    :syntax/method :green
+    :syntax/number :violet
+    :syntax/operator :magenta
+    :syntax/string :yellow
+    :syntax/type :blue
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base5
+    :ui/border-inactive :base3
+    :ui/cursor-bg :fg
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :fg
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :yellow
+    :ui/line-number-fg :base5
+    :ui/link :fg
+    :ui/match :orange
+    :ui/modeline-bg :bg-alt
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg-alt
+    :ui/modeline-fg-alt :grey
+    :ui/region :base5
+    :ui/search-dim-bg :base4
+    :ui/selection-bg :base5
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :fg-alt
+    :ui/warning :yellow
+  }

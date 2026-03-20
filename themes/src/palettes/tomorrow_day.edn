@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Tomorrow Day"
+    :metadata.theme/name "tomorrow-day"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#f2f2f2"
+    :base1 "#e4e4e4"
+    :base2 "#dedede"
+    :base3 "#d6d4d4"
+    :base4 "#C0bfbf"
+    :base5 "#a3a1a1"
+    :base6 "#8a8787"
+    :base7 "#696769"
+    :base8 "#000000"
+    :bg "#ffffff"
+    :bg-alt "#f2f2f2"
+    :blue "#4271ae"
+    :cyan "#8abeb7"
+    :dark-blue "#315482"
+    :dark-cyan "#b8d8d3"
+    :fg "#4d4d4c"
+    :fg-alt "#1e1e1e"
+    :green "#718c00"
+    :grey "#8e908c"
+    :magenta "#c678dd"
+    :orange "#f5871f"
+    :red "#c82829"
+    :teal "#3e999f"
+    :violet "#8959a8"
+    :yellow "#eab700"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :grey
+    :syntax/constant :orange
+    :syntax/doc-comment :grey
+    :syntax/function :blue
+    :syntax/keyword :violet
+    :syntax/method :blue
+    :syntax/number :orange
+    :syntax/operator :fg
+    :syntax/string :green
+    :syntax/type "#bb9200"
+    :syntax/variable :red
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base1
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base8
+    :ui/line-number-fg :base4
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#f7f7f7"
+    :ui/modeline-bg-inactive "#f4f4f4"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :grey
+    :ui/region :base1
+    :ui/search-dim-bg "#2e4f79"
+    :ui/selection-bg :base1
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added "#a9ba66"
+    :ui/vc-deleted :red
+    :ui/vc-modified "#f2d366"
+    :ui/warning :yellow
+  }

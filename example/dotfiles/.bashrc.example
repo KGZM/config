@@ -1,0 +1,3 @@
+# Example bashrc snippet
+export EXAMPLE_HOME="$HOME/.config/example"
+alias example-status="cat $EXAMPLE_HOME/config.yaml"

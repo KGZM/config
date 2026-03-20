@@ -1,0 +1,28 @@
+(ns color-maps.scroll)
+
+(def color-map
+  {:scroll/border-focus    :ui/border-focus
+   :scroll/border-inactive :ui/border-inactive
+   :scroll/bg              :ui/bg
+   :scroll/fg              :ui/fg
+   :scroll/cursor-bg       :ui/cursor-bg
+   :scroll/comment         :syntax/comment
+   :scroll/selection-bg    :ui/selection-bg
+   :scroll/error           :ui/error
+   :scroll/wallpaper       :base1
+   :scroll/black           :terminal/black
+   :scroll/red             :terminal/red
+   :scroll/green           :terminal/green
+   :scroll/yellow          :terminal/yellow
+   :scroll/blue            :terminal/blue
+   :scroll/magenta         :terminal/magenta
+   :scroll/cyan            :terminal/cyan
+   :scroll/white           :terminal/white
+   :scroll/bright-black    :terminal/bright-black
+   :scroll/bright-red      :terminal/bright-red
+   :scroll/bright-green    :terminal/bright-green
+   :scroll/bright-yellow   :terminal/bright-yellow
+   :scroll/bright-blue     :terminal/bright-blue
+   :scroll/bright-magenta  :terminal/bright-magenta
+   :scroll/bright-cyan     :terminal/bright-cyan
+   :scroll/bright-white    :terminal/bright-white})

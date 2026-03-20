@@ -1,0 +1,82 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Deep Space Beef - Violence, Blood, and Outer Space"
+    :metadata.theme/name "deep-space-beef"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1b0711"
+    :base1 "#2a0c1a"
+    :base2 "#381123"
+    :base3 "#48172d"
+    :base4 "#5a1d38"
+    :base5 "#6d2545"
+    :base6 "#833054"
+    :base7 "#9d3e66"
+    :base8 "#bb4f7c"
+    :bg "#2a0c1a"
+    :bg-alt "#381123"
+    :blue "#66a3ff"
+    :cyan "#80ffff"
+    :dark-blue "#3366ff"
+    :dark-cyan "#00ffff"
+    :fg "#f8f0f0"
+    :fg-alt "#bb4f7c"
+    :green "#22ff22"
+    :grey "#5a1d38"
+    :magenta "#ff00ff"
+    :orange "#ff8800"
+    :red "#ff0000"
+    :teal "#00cc99"
+    :violet "#cc66ff"
+    :yellow "#ffff00"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :orange
+    :syntax/comment :base5
+    :syntax/constant :yellow
+    :syntax/doc-comment :base6
+    :syntax/function :blue
+    :syntax/keyword :red
+    :syntax/method :cyan
+    :syntax/number :magenta
+    :syntax/operator :red
+    :syntax/string :green
+    :syntax/type :violet
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :red
+    :ui/border-inactive :base1
+    :ui/cursor-bg :red
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :orange
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base4
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg :base2
+    :ui/modeline-bg-inactive :base1
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base3
+    :ui/search-dim-bg :base2
+    :ui/selection-bg :base3
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+
+    :qutebrowser/link :ui/success
+    :qutebrowser/accent :ui/success
+  }

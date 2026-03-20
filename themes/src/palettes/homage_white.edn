@@ -1,0 +1,79 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Homage White"
+    :metadata.theme/name "homage-white"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#f0f0f0"
+    :base1 "#e7e7e7"
+    :base2 "#dfdfdf"
+    :base3 "#c6c7c7"
+    :base4 "#9ca0a4"
+    :base5 "#383a42"
+    :base6 "#202328"
+    :base7 "#1c1f24"
+    :base8 "#1b2229"
+    :bg "#fafafa"
+    :bg-alt "#f0f0f0"
+    :blue "#014980"
+    :cyan "#0184bc"
+    :dark-blue "#030f64"
+    :dark-cyan "#005478"
+    :fg "#383a42"
+    :fg-alt "#c6c7c7"
+    :green "#556b2f"
+    :grey "#383a42"
+    :magenta "#a626a4"
+    :orange "#8a3b3c"
+    :red "#e45649"
+    :teal "#4db5bd"
+    :violet "#b751b6"
+    :yellow "#986801"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/white :grey
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :grey
+    :syntax/comment :green
+    :syntax/constant :grey
+    :syntax/doc-comment "#485a27"
+    :syntax/function :blue
+    :syntax/keyword :grey
+    :syntax/method :grey
+    :syntax/number :orange
+    :syntax/operator :grey
+    :syntax/string :orange
+    :syntax/type :grey
+    :syntax/variable :grey
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :fg-alt
+    :ui/border-inactive :fg-alt
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :grey
+    :ui/highlight :fg-alt
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base8
+    :ui/line-number-fg "#aaaeb1"
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#d3d3d3"
+    :ui/modeline-bg-inactive "#e1e1e1"
+    :ui/modeline-fg :grey
+    :ui/modeline-fg-alt "#a978ad"
+    :ui/region "#d8d8d8"
+    :ui/search-dim-bg "#003359"
+    :ui/selection-bg :fg-alt
+    :ui/selection-fg :grey
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }

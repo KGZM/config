@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Bluloco Light"
+    :metadata.theme/name "bluloco-light"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#f1f1f1"
+    :base1 "#e7e7e7"
+    :base2 "#dfdfdf"
+    :base3 "#c6c7c7"
+    :base4 "#9ca0a4"
+    :base5 "#383a42"
+    :base6 "#202328"
+    :base7 "#1c1f24"
+    :base8 "#1b2229"
+    :bg "#f9f9f9"
+    :bg-alt "#e7e7e7"
+    :blue "#0098dd"
+    :cyan "#33c0ce"
+    :dark-blue "#275fe4"
+    :dark-cyan "#217b84"
+    :fg "#383a42"
+    :fg-alt "#c6c7c7"
+    :green "#23974a"
+    :grey "#a0a1a7"
+    :magenta "#ce33c0"
+    :orange "#df631c"
+    :red "#d52753"
+    :teal "#40B8C5"
+    :violet "#823ff1"
+    :yellow "#c5a332"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :green
+    :syntax/comment :grey
+    :syntax/constant :violet
+    :syntax/doc-comment :yellow
+    :syntax/function :green
+    :syntax/keyword :blue
+    :syntax/method :green
+    :syntax/number :magenta
+    :syntax/operator "#7a82da"
+    :syntax/string :yellow
+    :syntax/type :red
+    :syntax/variable :teal
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :fg-alt
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :fg-alt
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :grey
+    :ui/line-number-fg :grey
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg :bg-alt
+    :ui/modeline-bg-inactive "#e0e0e0"
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt "#968cb3"
+    :ui/region "#d5d5d5"
+    :ui/search-dim-bg "#006a9a"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :orange
+  }

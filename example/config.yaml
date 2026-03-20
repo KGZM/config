@@ -1,0 +1,9 @@
+# Example configuration file
+app:
+  name: example
+  version: 1.0.0
+  enabled: true
+
+settings:
+  theme: dark
+  language: en

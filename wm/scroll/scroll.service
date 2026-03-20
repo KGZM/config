@@ -1,0 +1,20 @@
+[Unit]
+Description=Scroll - i3-like Wayland compositor with PaperWM layout
+Documentation=man:scroll(1)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
+Before=graphical-session.target
+
+# Ensure XDG autostart apps run
+Wants=xdg-desktop-autostart.target
+Before=xdg-desktop-autostart.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/scroll
+Restart=on-failure
+Slice=session.slice
+
+# Cleanup on stop
+ExecStopPost=/bin/sh -c 'test -n "$WAYLAND_DISPLAY" && rm -f "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"'

@@ -1,0 +1,82 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Monokai Spectrum"
+    :metadata.theme/name "monokai-spectrum"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#131313"
+    :base1 "#191919"
+    :base2 "#2c2c2d"
+    :base3 "#363537"
+    :base4 "#525053"
+    :base5 "#585659"
+    :base6 "#69676c"
+    :base7 "#8b888f"
+    :base8 "#b6b2bc"
+    :bg "#222222"
+    :bg-alt "#191919"
+    :blue "#5ad4e6"
+    :cyan "#5ad4e6"
+    :dark-blue "#5ad4e6"
+    :dark-cyan "#5ad4e6"
+    :fg "#f7f1ff"
+    :fg-alt "#c6c6c6"
+    :green "#7bd88f"
+    :grey "#525053"
+    :magenta "#5ad4e6"
+    :orange "#fd9353"
+    :red "#fc618d"
+    :teal "#5ad4e6"
+    :violet "#948ae3"
+    :yellow "#fce566"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/blue :teal
+    :terminal/bright-blue :teal
+    :terminal/cyan :teal
+    :terminal/magenta :teal
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :violet
+    :syntax/comment :base6
+    :syntax/constant :violet
+    :syntax/doc-comment "#8e8d90"
+    :syntax/function :green
+    :syntax/keyword :teal
+    :syntax/method :green
+    :syntax/number :violet
+    :syntax/operator :red
+    :syntax/string :yellow
+    :syntax/type :teal
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :base2
+    :ui/border-inactive :base3
+    :ui/cursor-bg :yellow
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :yellow
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :base7
+    :ui/line-number-fg :grey
+    :ui/link :yellow
+    :ui/match :orange
+    :ui/modeline-bg :base3
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :fg
+    :ui/region :base3
+    :ui/search-dim-bg :grey
+    :ui/selection-bg :base2
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :orange
+  }

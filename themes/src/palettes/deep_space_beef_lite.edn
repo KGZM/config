@@ -1,0 +1,81 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Deep Space Beef Lite - Cerebral Gore & Plasma (Muted)"
+    :metadata.theme/name "deep-space-beef-lite"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#0A0204" ;; Deeper, almost black
+    :base1 "#120408" ;; Darker background base
+    :base2 "#1A060C" ;; Darker background alt
+    :base3 "#240911" ;; Dark red background
+    :base4 "#300C17" ;; Muted highlight
+    :base5 "#40111F" ;; Muted border
+    :base6 "#551829" ;; Muted accent
+    :base7 "#6B1E34" ;; Muted accent 2
+    :base8 "#822640" ;; Muted accent 3
+
+    :bg "#0F0307"    ;; Muted dark red background (cooler than redux)
+    :bg-alt "#1A060C" ;; Darker alt background
+    :fg "#D099AA"    ;; Muted, desaturated pink (easier on the eyes)
+    :fg-alt "#906070" ;; Desaturated muted pink
+
+    :blue "#D08850"   ;; Muted orange/blue
+    :cyan "#A060D0"   ;; Muted purple/cyan
+    :dark-blue "#2040A0"
+    :dark-cyan "#006060"
+    :green "#D05070"  ;; Muted red/green
+    :grey "#502030"
+    :magenta "#E0D0D0" ;; Off-white magenta
+    :orange "#D070D0"  ;; Muted magenta/orange
+    :red "#D0E050"    ;; Muted neon/red
+    :teal "#30A090"   ;; Muted teal
+    :violet "#A080D0" ;; Muted violet
+    :yellow "#50A0B0" ;; Muted blue/yellow
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-white :fg
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :cyan
+    :syntax/comment :base5
+    :syntax/constant :yellow
+    :syntax/doc-comment :base6
+    :syntax/function :blue
+    :syntax/keyword :red
+    :syntax/method :yellow
+    :syntax/number :yellow
+    :syntax/operator :red
+    :syntax/string :green
+    :syntax/type :magenta
+    :syntax/variable :fg
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :green
+    :ui/border-inactive :base3
+    :ui/cursor-bg :magenta
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :magenta
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base4
+    :ui/link :yellow
+    :ui/match :orange
+    :ui/modeline-bg :base2
+    :ui/modeline-bg-inactive :base1
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base3
+    :ui/search-dim-bg :base2
+    :ui/selection-bg :base3
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :blue
+    :ui/warning :blue
+  }

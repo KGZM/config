@@ -1,0 +1,67 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "A dark theme inspired by VIM Iosvkem"
+    :metadata.theme/name "iosvkem"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#1b1d1e"
+    :base1 "#202020"
+    :base2 "#303030"
+    :base3 "#303030"
+    :base4 "#505050"
+    :base5 "#505050"
+    :base6 "#808080"
+    :base7 "#808080"
+    :base8 "#DFDFDF"
+    :bg "#1b1d1e"
+    :bg-alt "#262829"
+    :blue "#6c9ef8"
+    :cyan "#00aa80"
+    :dark-blue "#6688aa"
+    :dark-cyan "#5699AF"
+    :fg "#dddddd"
+    :fg-alt "#5B6268"
+    :green "#60aa00"
+    :grey :base4
+    :iocyan "#20bbfc"
+    :iolime "#bbfc20"
+    :iopink "#fc20bb"
+    :iopurple "#bb20fc"
+    :ioteal "#20fcbb"
+    :magenta "#b77fdb"
+    :orange "#da8548"
+    :red "#d02b61"
+    :teal "#4db5bd"
+    :urlblue "#57aadd"
+    :violet "#a9a1e1"
+    :yellow "#d08928"
+
+    ;; ── Terminal ──────────────────────────────────────────────────────
+    :terminal/bright-black :base4
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :magenta
+    :syntax/type :cyan
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/comments :base6
+    :ui/constants :green
+    :ui/doc-comments "#9f9f9f"
+    :ui/error :red
+    :ui/functions :magenta
+    :ui/highlight :iopink
+    :ui/keywords :blue
+    :ui/methods :teal
+    :ui/numbers :green
+    :ui/operators :blue
+    :ui/region "#464849"
+    :ui/selection :bg-alt
+    :ui/strings :yellow
+    :ui/success :green
+    :ui/variables :dark-cyan
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/vertical-bar :base2
+    :ui/warning :yellow
+  }

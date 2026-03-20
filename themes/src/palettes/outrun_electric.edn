@@ -1,0 +1,76 @@
+{
+    ;; ── Metadata ──────────────────────────────────────────────────────
+    :metadata.theme/description "Outrun Electric"
+    :metadata.theme/name "outrun-electric"
+
+    ;; ── Palette ───────────────────────────────────────────────────────
+    :base0 "#131033"
+    :base1 "#1f1147"
+    :base2 "#110d26"
+    :base3 "#3b4167"
+    :base4 "#2d2844"
+    :base5 "#BA45A3"
+    :base6 "#6A6EA3"
+    :base7 "#6564D1"
+    :base8 "#919ad9"
+    :bg "#0c0a20"
+    :bg-alt "#090819"
+    :blue "#1ea8fc"
+    :cyan "#42c6ff"
+    :dark-blue "#3F88AD"
+    :dark-cyan "#204052"
+    :fg "#f2f3f7"
+    :fg-alt "#7984D1"
+    :green "#a7da1e"
+    :grey "#546A90"
+    :magenta "#ff2afc"
+    :orange "#cf433e"
+    :red "#e61f44"
+    :teal "#A875FF"
+    :violet "#df85ff"
+    :yellow "#ffd400"
+
+    ;; ── Syntax ────────────────────────────────────────────────────────
+    :syntax/builtin :blue
+    :syntax/comment :grey
+    :syntax/constant :violet
+    :syntax/doc-comment :teal
+    :syntax/function :cyan
+    :syntax/keyword :magenta
+    :syntax/method :cyan
+    :syntax/number :yellow
+    :syntax/operator :magenta
+    :syntax/string :fg-alt
+    :syntax/type :yellow
+    :syntax/variable :violet
+
+    ;; ── UI ────────────────────────────────────────────────────────────
+    :ui/bg :bg
+    :ui/bg-alt :bg-alt
+    :ui/border-focus :dark-blue
+    :ui/border-inactive :base3
+    :ui/cursor-bg :blue
+    :ui/cursor-fg :bg
+    :ui/error :red
+    :ui/fg :fg
+    :ui/highlight :base3
+    :ui/isearch-bg :blue
+    :ui/isearch-fg :bg
+    :ui/line-number-current-fg :fg
+    :ui/line-number-fg :base4
+    :ui/link :blue
+    :ui/match :orange
+    :ui/modeline-bg "#0a091c"
+    :ui/modeline-bg-inactive :bg
+    :ui/modeline-fg :fg
+    :ui/modeline-fg-alt :base5
+    :ui/region :base1
+    :ui/search-dim-bg "#1575b0"
+    :ui/selection-bg :dark-blue
+    :ui/selection-fg :fg
+    :ui/success :green
+    :ui/vc-added :green
+    :ui/vc-deleted :red
+    :ui/vc-modified :orange
+    :ui/warning :yellow
+  }
