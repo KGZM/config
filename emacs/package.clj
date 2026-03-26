@@ -24,4 +24,9 @@
           target (fs/home ".config/emacs/bin/doom")]
       (bfs/create-dirs (bfs/parent link))
       (bfs/delete-if-exists link)
-      (bfs/create-sym-link link target))))
+      (bfs/create-sym-link link target))
+    ;; Ensure local module extension file exists (untracked, machine-specific)
+    (let [local-init (fs/home ".config/doom/local/local-init.el")]
+      (when-not (bfs/exists? local-init)
+        (bfs/create-dirs (bfs/parent local-init))
+        (spit (str local-init) ";; Local Doom module additions for this machine.\n;; (setq my/local-modules\n;;   '(;; :lang python\n;;     ))\n")))))

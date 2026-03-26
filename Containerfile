@@ -53,22 +53,20 @@ RUN mise trust \
     && mise exec -- /opt/config/paur/paur up vcs/git fish mise nvim emacs xdg-dirs
 
 ## ── doom-builder ────────────────────────────────────────────────────────────
+## TODO: re-enable once init.el is slimmed down for container use.
 ## Installs Doom Emacs packages into a synthetic home, cached behind
 ## packages.el. Rebuild only when packages.el changes.
-FROM base AS doom-builder
-
-RUN git clone --depth 1 https://github.com/doomemacs/doomemacs /build/.config/emacs
-
-## $DOOMDIR is separate from the doom install dir — it's the user config.
-## Copy only the files that affect package selection — these are the cache keys.
-## Changes here bust this layer and the install that follows.
-COPY emacs/doom/init.el     /build/.config/doom/
-COPY emacs/doom/packages.el /build/.config/doom/
-
-RUN HOME=/build /build/.config/emacs/bin/doom install \
-        --force \
-        --no-env \
-        --no-hooks
+## FROM base AS doom-builder
+##
+## RUN git clone --depth 1 https://github.com/doomemacs/doomemacs /build/.config/emacs
+##
+## COPY emacs/doom/init.el     /build/.config/doom/
+## COPY emacs/doom/packages.el /build/.config/doom/
+##
+## RUN HOME=/build /build/.config/emacs/bin/doom install \
+##         --force \
+##         --no-env \
+##         --no-hooks
 
 ## ── lazy-builder ────────────────────────────────────────────────────────────
 ## Installs LazyVim plugins into a synthetic home, cached behind
@@ -85,23 +83,27 @@ FROM base
 ARG USERNAME=user
 ARG HOSTNAME=dev
 
-RUN useradd -m -s /usr/bin/fish $USERNAME \
+RUN mkdir -p /var/home \
+    && rm -rf /home \
+    && ln -s /var/home /home \
+    && useradd -m -s /usr/bin/fish $USERNAME \
     && echo "$HOSTNAME" > /etc/hostname \
     && echo "$USERNAME ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/$USERNAME
 
 COPY --from=paur-builder /root/.local/bin/mise /usr/local/bin/mise
 COPY --chown=$USERNAME:$USERNAME --from=paur-builder /bundle /home/$USERNAME/
 
-## Copy pre-built plugin dirs to a location outside home so the bind-mount
-## doesn't shadow them. The entrypoint bootstraps these into the user's home
-## on first run if they don't already exist.
-COPY --from=doom-builder /build/.config/emacs/.local /opt/bootstrap/doom
+## TODO: restore once doom-builder is re-enabled.
+## COPY --from=doom-builder /build/.config/emacs/.local /opt/bootstrap/doom
 ## COPY --from=lazy-builder /build/.local/share/nvim    /opt/bootstrap/nvim
 
 USER $USERNAME
 
-## Install tools declared in mise config (deployed by paur into ~/config/mise/)
-RUN mise install
+## Install tools declared in mise config (deployed by paur into ~/config/mise/).
+## Exclude AI CLIs and their node runtime — too large for a container image,
+## install on demand if needed.
+ENV MISE_DISABLE_TOOLS=claude,gemini-cli,node
+RUN mise install bat delta fd fzf glow jj jq numbat usage yazi zellij zoxide
 
 ENTRYPOINT ["tini", "--"]
 CMD ["sleep", "infinity"]
