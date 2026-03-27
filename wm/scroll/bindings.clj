@@ -28,25 +28,25 @@
         (bind "tab" "Overview" "scale_workspace overview"
               :flags ["no-repeat"]
               :exit-on-bind false)
-        (bind "Shift+$left" "Move left" "move left"
+        (bind "Shift+h" "Move left" "move left"
               :exit-on-bind false)
-        (bind "Shift+$down" "Move down" "move down"
+        (bind "Shift+j" "Move down" "move down"
               :exit-on-bind false)
-        (bind "Shift+$up" "Move up" "move up"
+        (bind "Shift+k" "Move up" "move up"
               :exit-on-bind false)
-        (bind "Shift+$right" "Move right" "move right"
+        (bind "Shift+l" "Move right" "move right"
               :exit-on-bind false)
         (bind "Shift+a" "Move first" "move beginning"
               :exit-on-bind false)
         (bind "Shift+e" "Move last" "move end"
               :exit-on-bind false)
-        (bind "$left" "Move left (stay)" "move left nomode"
+        (bind "h" "Move left (stay)" "move left nomode"
               :exit-on-bind false)
-        (bind "$down" "Move down (stay)" "move down nomode"
+        (bind "j" "Move down (stay)" "move down nomode"
               :exit-on-bind false)
-        (bind "$up" "Move up (stay)" "move up nomode"
+        (bind "k" "Move up (stay)" "move up nomode"
               :exit-on-bind false)
-        (bind "$right" "Move right (stay)" "move right nomode"
+        (bind "l" "Move right (stay)" "move right nomode"
               :exit-on-bind false)
         (bind "home" "Move first (stay)" "move beginning nomode"
               :exit-on-bind false)
@@ -106,17 +106,12 @@
         (bind "t" "Jump to trail mark" "trailmark jump"
               :flags ["no-repeat"])))
 
-(def power-mode-map 
-  (mode "$mod+q" "power"
-        (bind "q" "Lock Screen" "exec swaylock -f"
-              :flags ["no-repeat"] :requires-super true)
-        (bind "z" "Mr Hand: Sleep" "exec systemctl suspend"
-              :flags ["no-repeat"] :requires-super true)
-        (bind "k" "End Session" "exec scrollnag -t warning -m 'End Session?' -B 'Yes, terminate session.' 'scrollmsg exit' -w 500 -e center -y overlay"
-              :flags ["no-repeat"] :requires-super true)
-        (bind "shift+k" "Shutdown System" "exec scrollnag -t warning -m 'Shutdown?!' -B 'Yes, shutdown system' 'systemctl poweroff' -w 500 -e center -y overlay"
-              :flags ["no-repeat"] :requires-super true)
-    ))
+(def power-mode-map
+  (mode "$mod+q" "power" {:requires-super true}
+        (bind "q"       "Lock Screen"     "exec swaylock -f")
+        (bind "z"       "Mr Hand: Sleep"  "exec systemctl suspend")
+        (bind "k"       "End Session"     "exec scrollnag -t warning -m 'End Session?' -B 'Yes, terminate session.' 'scrollmsg exit' -w 500 -e center -y overlay")
+        (bind "Shift+k" "Shutdown System" "exec scrollnag -t warning -m 'Shutdown?!' -B 'Yes, shutdown system' 'systemctl poweroff' -w 500 -e center -y overlay")))
 
 
 (def defaults
@@ -131,26 +126,24 @@
    (bind "$mod+p" "Launcher" "exec $menu")
    (bind "$mod+x" "Command palette" "exec scroll-palette-launch")
    (bind "$mod+Shift+x" "Exit scroll" "exec scrollnag -t warning -m 'You pressed the exit shortcut. Do you really want to exit scroll? This will end your Wayland session.' -B 'Yes, exit scroll' 'scrollmsg exit' -w 500 -e center -y overlay")
-   (bind "$mod+bracketleft" "Horizontal layout" "set_mode h")
-   (bind "$mod+bracketright" "Vertical layout" "set_mode v")
    (bind "$mod+tab" "Overview" "scale_workspace overview"
          :flags ["no-repeat"] :exit-on-bind false)
-   (bind "$mod+Alt+$left" "Focus output left" "focus output left")
-   (bind "$mod+Alt+$down" "Focus output down" "focus output down")
-   (bind "$mod+Alt+$up" "Focus output up" "focus output up")
-   (bind "$mod+Alt+$right" "Focus output right" "focus output right")
+   (bind "$mod+Alt+h" "Focus output left" "focus output left")
+   (bind "$mod+Alt+j" "Focus output down" "focus output down")
+   (bind "$mod+Alt+k" "Focus output up" "focus output up")
+   (bind "$mod+Alt+l" "Focus output right" "focus output right")
 
    (group "move windows"
-          (bind "$mod+Ctrl+$left" "Move left" "move left")
-          (bind "$mod+Ctrl+$down" "Move down" "move down")
-          (bind "$mod+Ctrl+$up" "Move up" "move up")
-          (bind "$mod+Ctrl+$right" "Move right" "move right")
+          (bind "$mod+Ctrl+h" "Move left" "move left")
+          (bind "$mod+Ctrl+j" "Move down" "move down")
+          (bind "$mod+Ctrl+k" "Move up" "move up")
+          (bind "$mod+Ctrl+l" "Move right" "move right")
           (bind "$mod+Ctrl+home" "Move first" "move beginning")
           (bind "$mod+Ctrl+end" "Move last" "move end")
-          (bind "$mod+Shift+$left" "Move left (stay)" "move left nomode")
-          (bind "$mod+Shift+$down" "Move down (stay)" "move down nomode")
-          (bind "$mod+Shift+$up" "Move up (stay)" "move up nomode")
-          (bind "$mod+Shift+$right" "Move right (stay)" "move right nomode")
+          (bind "$mod+Shift+h" "Move left (stay)" "move left nomode")
+          (bind "$mod+Shift+j" "Move down (stay)" "move down nomode")
+          (bind "$mod+Shift+k" "Move up (stay)" "move up nomode")
+          (bind "$mod+Shift+l" "Move right (stay)" "move right nomode")
           (bind "$mod+Shift+home" "Move first (stay)" "move beginning nomode")
           (bind "$mod+Shift+end" "Move last (stay)" "move end nomode"))
 
@@ -190,9 +183,6 @@
           (bind "$mod+U" "Prev ws (output)" "workspace prev_on_output")
           (bind "$mod+Page_Down" "Next ws (output)" "workspace next_on_output")
           )
-   (bind "button8" "Overview (mouse)" "scale_workspace overview"
-         :flags ["whole-window"]
-         :hidden true)
    (bind "$mod+Shift+button4" "Scale ws down (wheel)" "scale_workspace incr -0.05"
          :flags ["whole-window"]
          :hidden true)
@@ -210,7 +200,6 @@
    (bind "$mod+Alt+f" "App fullscreen" "fullscreen_application toggle")
    (bind "$mod+Ctrl+Alt+f" "App fullscreen reset" "fullscreen_application reset")
    (bind "$mod+y" "Toggle tiling/float" "focus mode_toggle")
-   (bind "$mod+Shift+y" "Transpose layout" "layout_transpose")
    (bind "$mod+Shift+f" "Float window" "floating toggle")
    (bind "$mod+Shift+Ctrl+a" "Sticky window" "sticky toggle")
    (bind "$mod+a" "Pin first" "pin beginning"
@@ -277,12 +266,51 @@
         (bind "d" "Dismiss" "exec makoctl dismiss")
         (bind "r" "Restore" "exec makoctl restore")))
 
+(def resize-mode-map
+  (mode "r" "resize" {:exit-on-bind false}
+        (bind "h"          "Shrink width"  "resize shrink width 50px")
+        (bind "l"         "Grow width"    "resize grow width 50px")
+        (bind "k"            "Shrink height" "resize shrink height 50px")
+        (bind "j"          "Grow height"   "resize grow height 50px")
+        (bind [shift "h"]  "Shrink right"  "resize shrink right 50px")
+        (bind [shift "l"] "Grow right"    "resize grow right 50px")
+        (bind [shift "k"]    "Shrink down"   "resize shrink down 50px")
+        (bind [shift "j"]  "Grow down"     "resize grow down 50px")))
+
+(def layout-mode-map
+  (mode "l" "layout"
+        (bind "t"              "Toggle h/v"            "set_mode t")
+        (bind "y"              "Transpose layout"      "layout_transpose")
+        ;; Fit columns (h) — bare
+        (bind "f"              "Fit visible (prop)"    "fit_size h visible proportional")
+        (bind "e"              "Fit visible (equal)"   "fit_size h visible equal")
+        (bind "h"          "Fit ←beg"              "fit_size h tobeg proportional")
+        (bind "l"         "Fit →end"              "fit_size h toend proportional")
+        (bind "j"          "Fit all"               "fit_size h all proportional")
+        (bind "k"            "Fit active"            "fit_size h active proportional")
+        ;; Fit rows (v) — shifted
+        (bind [shift "f"]      "Fit visible v (prop)"  "fit_size v visible proportional")
+        (bind [shift "e"]      "Fit visible v (equal)" "fit_size v visible equal")
+        (bind [shift "h"]  "Fit v ←beg"            "fit_size v tobeg proportional")
+        (bind [shift "l"] "Fit v →end"            "fit_size v toend proportional")
+        (bind [shift "j"]  "Fit v all"             "fit_size v all proportional")
+        (bind [shift "k"]    "Fit v active"          "fit_size v active proportional")
+        ;; Spawn position
+        (bind "a"              "Spawn after"           "set_mode after")
+        (bind "i"              "Spawn before"          "set_mode before")
+        (bind "0"              "Spawn at start"        "set_mode beg")
+        ;; Centering
+        (bind "c"              "Center horiz on"       "set_mode center_horiz")
+        (bind [shift "c"]      "Center horiz off"      "set_mode nocenter_horiz")))
+
 (def leader-mode-map
   (mode
    [super "Space"] "leader"
    move-mode-map
    zoom-mode-map
-   trailmark-mode-map))
+   trailmark-mode-map
+   layout-mode-map
+   resize-mode-map))
 
 (mode [] "default"
       leader-mode-map

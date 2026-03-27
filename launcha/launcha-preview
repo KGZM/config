@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # app-launcher-preview — fzf preview pane for app-launcher
 
-IFS=$'\t' read -r display keywords exec_cmd terminal icon desc <<< "$1"
+IFS=$'\t' read -r display exec_cmd terminal icon desc keywords <<< "$1"
 
 find_icon() {
     local name="$1"
