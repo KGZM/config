@@ -1,10 +1,8 @@
 [tools]
 bat = "latest"
-claude = "latest"
 delta = "latest"
 fd = "latest"
 fzf = "latest"
-gemini-cli = "latest"
 glow = "latest"
 jj = "latest"
 jq = "latest"

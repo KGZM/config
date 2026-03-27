@@ -5,6 +5,7 @@ THEME         = "one"
 [tools]
 usage = "latest"
 babashka = "latest"
+node = "latest"
 
 
 [tasks.test]

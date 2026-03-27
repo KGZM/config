@@ -10,6 +10,8 @@ container="$1"
 binary="$2"
 shift 2
 
+unbox_path=$(command -v unbox)
+
 # Parse optional flags
 app_name=""
 app_icon=""
@@ -42,10 +44,14 @@ original=$(unbox run "$container" cat "/usr/share/applications/${binary}.desktop
 
 if echo "$original" | grep -q '^\[Desktop Entry\]'; then
     # Rewrite Exec= lines to wrap with unbox run, append container name to Name=
-    echo "$original" | sed \
-        -e "s|^Exec=.*|Exec=$exec_cmd|" \
-        -e "s|^TryExec=.*|TryExec=$unbox_path|" \
-        -e "s|^Name=\(.*\)|Name=\1 ($container)|" \
+    echo "$original" | awk \
+        -v exec_cmd="$exec_cmd" \
+        -v unbox_path="$unbox_path" \
+        -v container="$container" \
+        '/^Exec=/    { print "Exec=" exec_cmd; next }
+         /^TryExec=/ { print "TryExec=" unbox_path; next }
+         /^Name=/    { print $0 " (" container ")"; next }
+                     { print }' \
         > "$desktop_file"
 else
     # Fall back to provided flags
