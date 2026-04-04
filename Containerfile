@@ -97,6 +97,24 @@ COPY --chown=$USERNAME:$USERNAME --from=paur-builder /bundle /home/$USERNAME/
 ## COPY --from=doom-builder /build/.config/emacs/.local /opt/bootstrap/doom
 ## COPY --from=lazy-builder /build/.local/share/nvim    /opt/bootstrap/nvim
 
+## ── WezTerm mux server (binaries extracted from COPR RPM, no install) ───────
+## Download the nightly RPM, pull out just the two binaries we need, discard
+## everything else. No package-level install → no GUI lib deps dragged in.
+## If the binaries fail at runtime due to missing .so deps we'll see a clear
+## error and can add targeted dnf install for those libs then.
+RUN set -eux; \
+    printf '[wezterm-nightly]\nname=wezterm-nightly\nbaseurl=https://download.copr.fedorainfracloud.org/results/wezfurlong/wezterm-nightly/fedora-$releasever-$basearch/\ngpgcheck=1\ngpgkey=https://download.copr.fedorainfracloud.org/results/wezfurlong/wezterm-nightly/pubkey.gpg\nenabled=1\n' \
+        > /etc/yum.repos.d/wezterm-nightly.repo; \
+    cd /tmp; \
+    dnf download --arch "$(rpm --eval '%{_arch}')" wezterm; \
+    rpm2cpio wezterm-*.rpm | cpio -idm --quiet \
+        './usr/bin/wezterm-mux-server' \
+        './usr/bin/wezterm'; \
+    install -Dm755 usr/bin/wezterm-mux-server /usr/local/bin/wezterm-mux-server; \
+    install -Dm755 usr/bin/wezterm /usr/local/bin/wezterm; \
+    cd /; rm -rf /tmp/wezterm* /etc/yum.repos.d/wezterm-nightly.repo; \
+    dnf clean all
+
 USER $USERNAME
 
 ## Install tools declared in mise config (deployed by paur into ~/config/mise/).
@@ -106,4 +124,4 @@ ENV MISE_DISABLE_TOOLS=claude,gemini-cli,node
 RUN mise install bat delta fd fzf glow jj jq numbat usage yazi zellij zoxide
 
 ENTRYPOINT ["tini", "--"]
-CMD ["sleep", "infinity"]
+CMD ["wezterm-mux-server", "--daemonize=false"]

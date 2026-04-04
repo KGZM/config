@@ -58,7 +58,7 @@
     :ui/cursor-fg :bg
     :ui/error :red
     :ui/fg :fg
-    :ui/highlight :base3
+    :ui/highlight :blue
     :ui/isearch-bg :orange
     :ui/isearch-fg :bg
     :ui/line-number-current-fg :fg

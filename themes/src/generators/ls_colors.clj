@@ -48,7 +48,7 @@
    ;; Markup-ish / templates
    "*.bb" "*.clj" "*.jinja" "*.j2" "*.tmpl" "*.tpl"
    ;; Config-as-code
-   "*.vim" "*.vimrc" "Makefile" "*.mk" "*.cmake"])
+   "*.vim" "*.vimrc" "*Makefile" "*.mk" "*.cmake"])
 
 (def ^:private config-exts
   ["*.conf" "*.cfg" "*.config" "*.env" "*.envrc"

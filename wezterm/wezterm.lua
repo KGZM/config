@@ -115,6 +115,13 @@ config.quick_select_patterns = {
 
 config.unix_domains = {
 	{ name = "unix" },
+	-- Connect to wezterm-mux-server running inside a devbox container.
+	-- proxy_command pipes the mux protocol over stdio via podman exec —
+	-- no port forwarding or TLS needed, works across the Podman VM boundary.
+	{
+		name = "devbox",
+		proxy_command = { "podman", "exec", "-i", "devbox", "wezterm", "cli", "proxy" },
+	},
 }
 
 -- ── Misc ──────────────────────────────────────────────────────────────────────
