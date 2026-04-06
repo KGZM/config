@@ -1,0 +1,4 @@
+{:name    :swaylock
+ :depends [:themes]
+ :files   [[:put [:build "swaylock.conf"]  [:stage ".config/swaylock/config"]]
+           [:put [:src "swayidle.service"] [:stage ".config/systemd/user/swayidle.service"]]]}

@@ -1,16 +1,7 @@
 ;; Package registry — maps keyword name → directory path (relative to repo root).
 ;; Add an entry here whenever you create a new package directory.
 
-{;; ── Test fixtures ─────────────────────────────────────────────────────────
- :test-alpha   "test/alpha"
- :test-beta    "test/beta"
- :test-gamma   "test/gamma"
- :orphan-test  "test/orphan-test"
- :prereq-fail  "test/prereq-fail"
- :circular-a   "test/circular-a"
- :circular-b   "test/circular-b"
-
- ;; ── Reference ─────────────────────────────────────────────────────────────
+{;; ── Reference ─────────────────────────────────────────────────────────────
  :example      "example"
 
  ;; ── Packages ──────────────────────────────────────────────────────────────
@@ -31,6 +22,5 @@
  :foot         "foot"
  :wezterm      "wezterm"
  :xdgdirs      "xdgdirs"
- :paur-cli     "paur/cli"
  :launcha      "launcha"
  :mako         "mako"}

@@ -1,0 +1,5 @@
+{:name    :waybar
+ :depends [:themes]
+ :files   [[:put [:src "config.jsonc"]        [:stage ".config/waybar/config.jsonc"]]
+           [:put [:src "waybar.service"]      [:stage ".config/systemd/user/waybar.service"]]
+           [:put [:themes/build "waybar.css"] [:stage ".config/waybar/style.css"]]]}

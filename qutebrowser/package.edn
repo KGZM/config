@@ -1,0 +1,5 @@
+{:name    :qutebrowser
+ :depends [:themes]
+ :files   [[:put [:src "config.py"]                       [:stage ".config/qutebrowser/config.py"]]
+           [:put [:themes/build "qutebrowser-colors.py"]  [:stage ".config/qutebrowser/colors.py"]]
+           [:put [:themes/build "qutebrowser-user.css"]   [:stage ".config/qutebrowser/user.css"]]]}

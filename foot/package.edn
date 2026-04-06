@@ -1,0 +1,4 @@
+{:name    :foot
+ :depends [:themes]
+ :files   [[:put [:src "foot.ini"]                [:stage ".config/foot/foot.ini"]]
+           [:put [:themes/build "foot-theme.ini"] [:stage ".config/foot/theme.ini"]]]}

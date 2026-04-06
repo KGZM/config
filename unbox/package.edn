@@ -1,0 +1,4 @@
+{:name    :unbox
+ :depends []
+ :files   [[:tree [:src "bin"]       [:stage ".local/bin"]                     {:mode "755"}]
+           [:tree [:src "templates"] [:stage ".local/share/unbox/templates"]]]}

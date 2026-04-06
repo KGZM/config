@@ -1,0 +1,4 @@
+{:name    :mise
+ :depends []
+ :files   [[:tree [:src "conf.d"]    [:stage ".config/mise/conf.d"]]
+           [:put  [:src "mise.fish"] [:stage ".config/fish/conf.d/mise.fish"]]]}

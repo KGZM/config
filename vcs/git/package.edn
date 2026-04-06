@@ -1,0 +1,3 @@
+{:name    :git
+ :depends []
+ :files   [[:put [:build "gitconfig"] [:stage ".config/git/config"]]]}

@@ -1,0 +1,6 @@
+{:name    :my-package
+ ;; :depends [:other-package]
+ :files   [;; [:put  [:src "myfile"]   [:stage ".config/app/myfile"]]
+           ;; [:tree [:src "conf.d"]   [:stage ".config/app/conf.d"]]
+           ;; [:put  [:build "out"]    [:stage ".config/app/out"]]
+           ]}

@@ -1,0 +1,3 @@
+{:name    :mako
+ :depends [:themes]
+ :files   [[:put [:build "config"] [:stage ".config/mako/config"]]]}

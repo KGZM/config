@@ -1,0 +1,5 @@
+{:name    :kitty
+ :depends [:themes]
+ :files   [[:put [:src "kitty.conf"]                [:stage ".config/kitty/kitty.conf"]]
+           [:put [:themes/build "kitty.conf"]       [:stage ".config/kitty/current-theme.conf"]]
+           [:put [:themes/build "kitty-fonts.conf"] [:stage ".config/kitty/fonts.conf"]]]}

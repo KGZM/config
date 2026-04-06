@@ -1,0 +1,32 @@
+;;; Example package — reference for powr conventions.
+;;;
+;;; powr up [pkg...]   build + deploy (no args = redeploy all deployed)
+;;; powr down <pkg>    uninstall
+;;; powr diff <pkg>    diff deployed vs $HOME
+;;; powr verify <pkg>  check deployed files match $HOME
+;;;
+;;; Staging DSL ops:
+;;;   [:put  src dst]           copy a single file
+;;;   [:put  src dst {:mode "755"}]  copy with explicit mode
+;;;   [:tree src dst]           recursively copy a directory
+;;;   [:glob src pat dst]       copy files matching a glob pattern
+;;;
+;;; Specifiers for src/dst:
+;;;   [:src "path"]             relative to package source dir
+;;;   [:build "path"]           relative to temp build dir (prepare output)
+;;;   [:stage "path"]           relative to $HOME (dest only)
+;;;   [:themes/build "path"]    from :themes package build dir (cross-pkg)
+
+{:name    :example
+ :depends [:themes]
+ :files   [;; Static file from src:
+           ;; [:put [:src "config.yaml"] [:stage ".config/app/config.yaml"]]
+           ;; Generated file from prepare hook:
+           ;; [:put [:build "app.conf"]  [:stage ".config/app/app.conf"]]
+           ;; Executable:
+           ;; [:put [:src "app-helper"]  [:stage ".local/bin/app-helper"] {:mode "755"}]
+           ;; Directory tree:
+           ;; [:tree [:src "icons"]      [:stage ".local/share/icons/app"]]
+           ;; File from a dependency's build output:
+           ;; [:put [:themes/build "colors.conf"] [:stage ".config/app/colors.conf"]]
+           ]}

@@ -1,0 +1,4 @@
+{:name    :nvim
+ :depends [:themes]
+ :files   [[:tree [:src "config"]                   [:stage ".config/nvim"]]
+           [:put  [:themes/build "nvim-colors.lua"] [:stage ".config/nvim/colors/doom.lua"]]]}

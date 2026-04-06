@@ -1,0 +1,4 @@
+{:name    :wezterm
+ :depends [:themes]
+ :files   [[:put [:src "wezterm.lua"]          [:stage ".config/wezterm/wezterm.lua"]]
+           [:put [:themes/build "wezterm.lua"] [:stage ".config/wezterm/colors.lua"]]]}

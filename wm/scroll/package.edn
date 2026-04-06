@@ -1,0 +1,4 @@
+{:name    :scroll
+ :tags    [:wm :wayland]
+ :depends [:themes :launcha]
+ :files   []}

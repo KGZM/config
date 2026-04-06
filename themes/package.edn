@@ -1,0 +1,4 @@
+{:name    :themes
+ :depends []
+ :files   [[:put [:build "theme.edn"]    [:stage ".config/theme.edn"]]
+           [:put [:build "theme-env.sh"] [:stage ".config/theme-env.sh"]]]}

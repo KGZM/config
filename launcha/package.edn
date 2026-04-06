@@ -1,0 +1,4 @@
+{:name    :launcha
+ :depends []
+ :files   [[:put [:src "launcha"]         [:stage ".local/bin/launcha"]         {:mode "755"}]
+           [:put [:src "launcha-preview"] [:stage ".local/bin/launcha-preview"] {:mode "755"}]]}

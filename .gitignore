@@ -6,4 +6,5 @@ tmp/
 *.local.toml
 emacs/doom/custom.el
 emacs/doom/local.el
+image/powr-src/
 
