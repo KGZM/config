@@ -292,6 +292,7 @@ config.keys = {
 
 -- Hack: force an initial size to trigger the Wayland 'configure' event
 if is_linux then
+	config.mux_enable_ssh_agent = false
 	wezterm.on("gui-startup", function(cmd)
 		local _, _, window = wezterm.mux.spawn_window(cmd or {})
 		-- A tiny delay to let the Wayland surface "settle"

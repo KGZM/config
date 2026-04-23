@@ -1,0 +1,5 @@
+{:name    :niri
+ :tags    [:wm :wayland]
+ :depends [:themes]
+ :files   [[:put [:src "config.kdl"]                [:stage ".config/niri/config.kdl"]]
+           [:put [:themes/build "niri-colors.kdl"]  [:stage ".config/niri/colors.kdl"]]]}

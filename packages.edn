@@ -15,6 +15,7 @@
  :emacs        "emacs"
  :qutebrowser  "qutebrowser"
  :scroll       "wm/scroll"
+ :niri         "wm/niri"
  :hud          "hud"
  :swaylock     "swaylock"
  :unbox        "unbox"

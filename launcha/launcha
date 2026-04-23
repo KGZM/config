@@ -18,20 +18,28 @@
 (defn strip-field-codes [s]
   (-> s (str/replace #"\s*%[fFuUickdDnNvm%]\s*" " ") str/trim))
 
+(defn webapp-entry? [exec-str]
+  ;; Chrome PWAs and similar: exec args are shell-quoted and contain --app-id=
+  (boolean (re-find #"--app-id=" exec-str)))
+
 (defn extract-binary [exec-str]
   ;; Extract a human-useful binary name from Exec=
-  ;; Flatpak: --command=foo → "foo" (basename)
+  ;; Flatpak: --command=foo → "foo" (basename), stripping any shell quoting
   ;; Regular: /usr/bin/foo or just "foo" → "foo"
-  (let [noise #{"sh" "bash" "flatpak" "env"}
-        cmd   (if-let [[_ c] (re-find #"--command=(\S+)" exec-str)]
-                c
-                (->> (str/split (strip-field-codes exec-str) #"\s+")
-                     (remove #(str/starts-with? % "-"))
-                     (remove #(str/includes? % "="))
-                     (map fs/file-name)
-                     (remove noise)
-                     first))]
-    (when cmd (fs/file-name cmd))))
+  ;; Returns nil for webapp entries (--app-id= present) — binary is just the browser.
+  (when-not (webapp-entry? exec-str)
+    (let [noise    #{"sh" "bash" "flatpak" "env"}
+          unquote  #(str/replace % #"^'|'$|^\"|\"$" "")
+          cmd      (if-let [[_ c] (re-find #"--command=(\S+)" exec-str)]
+                     (unquote c)
+                     (->> (str/split (strip-field-codes exec-str) #"\s+")
+                          (map unquote)
+                          (remove #(str/starts-with? % "-"))
+                          (remove #(str/includes? % "="))
+                          (map fs/file-name)
+                          (remove noise)
+                          first))]
+      (when cmd (fs/file-name cmd)))))
 
 (defn parse-desktop-file [path]
   ;; Returns [{:display :exec :terminal}] — default entry first, then actions.

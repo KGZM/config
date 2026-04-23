@@ -22,6 +22,7 @@
          '[color-maps.emacs          :as cm-emacs]
          '[color-maps.ls-colors      :as cm-ls]
          '[color-maps.foot           :as cm-foot]
+         '[color-maps.niri           :as cm-niri]
          ;; Generators
          '[generators.kitty              :as gen-kitty]
          '[generators.scroll             :as gen-scroll]
@@ -35,7 +36,8 @@
          '[generators.qutebrowser-user-css :as gen-qute-css]
          '[generators.emacs              :as gen-emacs]
          '[generators.ls-colors          :as gen-ls]
-         '[generators.foot               :as gen-foot])
+         '[generators.foot               :as gen-foot]
+         '[generators.niri               :as gen-niri])
 
 ;; ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -81,7 +83,8 @@
                               cm-qute/color-map
                               cm-emacs/color-map
                               cm-ls/color-map
-                              cm-foot/color-map)
+                              cm-foot/color-map
+                              cm-niri/color-map)
         resolved (tc/resolve-theme ts/defaults app-color-maps palette)]
     (spit-build ctx "theme.edn"              (pr-str resolved))
     (spit-build ctx "kitty.conf"             (gen-kitty/generate       name resolved))
@@ -99,4 +102,5 @@
       (spit-build ctx (str sym "-theme.el")  (gen-emacs/generate                name resolved))
       (spit-build ctx "current-theme.el"     (gen-emacs/generate-current-theme  name resolved)))
     (spit-build ctx "ls-colors.fish"         (gen-ls/generate          name resolved))
-    (spit-build ctx "foot-theme.ini"         (gen-foot/generate        name resolved))))
+    (spit-build ctx "foot-theme.ini"         (gen-foot/generate        name resolved))
+    (spit-build ctx "niri-colors.kdl"        (gen-niri/generate        name resolved))))

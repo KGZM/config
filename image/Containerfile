@@ -15,10 +15,13 @@ RUN dnf install -y --setopt=install_weak_deps=False \
         sudo \
         libatomic \
         tini \
+        glibc-langpack-en \
     && dnf clean all
 
 RUN curl https://mise.run | sh
-ENV PATH="/root/.local/bin:$PATH"
+ENV LANG=en_US.UTF-8 \
+    LC_ALL=en_US.UTF-8 \
+    PATH="/root/.local/bin:$PATH"
 
 ## ── powr-builder ────────────────────────────────────────────────────────────
 ## Bootstraps powr, then deploys configs into /bundle.

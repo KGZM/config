@@ -195,12 +195,10 @@
    (bind "$mod+button5" "Content zoom in (wheel)" "scale_content incr 0.05"
          :flags ["whole-window"]
          :hidden true)
-   (bind "$mod+f" "Fullscreen" "fullscreen")
-   (bind "$mod+Ctrl+f" "Fullscreen (global)" "fullscreen global")
-   (bind "$mod+Alt+f" "App fullscreen" "fullscreen_application toggle")
-   (bind "$mod+Ctrl+Alt+f" "App fullscreen reset" "fullscreen_application reset")
-   (bind "$mod+y" "Toggle tiling/float" "focus mode_toggle")
-   (bind "$mod+Shift+f" "Float window" "floating toggle")
+   (bind "$mod+f" "Fullscreen" "fullscreen toggle layout")
+   (bind "$mod+Shift+f" "App fullscreen" "fullscreen toggle application")
+   (bind "$mod+t" "Toggle tiling/float" "focus mode_toggle")
+   (bind "$mod+Shift+t" "Float window" "floating toggle")
    (bind "$mod+Shift+Ctrl+a" "Sticky window" "sticky toggle")
    (bind "$mod+a" "Pin first" "pin beginning"
          :flags ["no-repeat"])
@@ -223,7 +221,6 @@
    (bind "$mod+Ctrl+z" "Last workspace" "workspace back_and_forth")
    (bind "$mod+s" "Cycle width →" "cycle_size h next")
    (bind "$mod+v" "Cycle height ↓" "cycle_size v next")
-   (bind "$mod+t" "Toggle full" "toggle_size this 1.0 1.0")
    (bind "XF86AudioMute" "Mute" "exec pactl set-sink-mute \\@DEFAULT_SINK@ toggle"
          :flags ["locked"]
          :hidden true)
