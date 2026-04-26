@@ -1,0 +1,5 @@
+{:name    :labwc
+ :tags    [:wm :wayland :audio]
+ :depends [:themes]
+ :files   [[:put [:themes/build "labwc-rc.xml"]    [:stage ".config/labwc/rc.xml"]]
+           [:put [:themes/build "labwc-themerc"]   [:stage ".local/share/themes/labwc-generated/openbox-3/themerc"]]]}

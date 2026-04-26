@@ -220,13 +220,22 @@
                       (str/replace #"^-+|-+$" ""))]
     (str "app-" sanitized "-" (System/currentTimeMillis))))
 
+(defn display-env-args []
+  ;; Forward display-related env vars into the systemd-run unit so apps
+  ;; launched from a nested session can connect to the correct Wayland/X11 display.
+  (let [vars ["WAYLAND_DISPLAY" "DISPLAY" "XDG_RUNTIME_DIR" "XDG_SESSION_TYPE"]]
+    (->> vars
+         (keep (fn [v] (when-let [val (System/getenv v)] (str "--setenv=" v "=" val))))
+         vec)))
+
 (defn launch [{:keys [display exec terminal]}]
   (let [exec-str (strip-field-codes exec)]
     (if terminal
       (proc/exec ["sh" "-c" exec-str])
-      (proc/exec ["systemd-run" "--user" "--collect"
-                  (str "--unit=" (unit-name display))
-                  "--" "sh" "-c" exec-str]))))
+      (proc/exec (vec (concat ["systemd-run" "--user" "--collect"
+                               (str "--unit=" (unit-name display))]
+                              (display-env-args)
+                              ["--" "sh" "-c" exec-str]))))))
 
 (print "\033]2;launcha\007")
 (flush)

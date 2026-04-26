@@ -23,6 +23,7 @@
          '[color-maps.ls-colors      :as cm-ls]
          '[color-maps.foot           :as cm-foot]
          '[color-maps.niri           :as cm-niri]
+         '[color-maps.labwc          :as cm-labwc]
          ;; Generators
          '[generators.kitty              :as gen-kitty]
          '[generators.scroll             :as gen-scroll]
@@ -37,7 +38,8 @@
          '[generators.emacs              :as gen-emacs]
          '[generators.ls-colors          :as gen-ls]
          '[generators.foot               :as gen-foot]
-         '[generators.niri               :as gen-niri])
+         '[generators.niri               :as gen-niri]
+         '[generators.labwc              :as gen-labwc])
 
 ;; ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -84,7 +86,8 @@
                               cm-emacs/color-map
                               cm-ls/color-map
                               cm-foot/color-map
-                              cm-niri/color-map)
+                              cm-niri/color-map
+                              cm-labwc/color-map)
         resolved (tc/resolve-theme ts/defaults app-color-maps palette)]
     (spit-build ctx "theme.edn"              (pr-str resolved))
     (spit-build ctx "kitty.conf"             (gen-kitty/generate       name resolved))
@@ -103,4 +106,6 @@
       (spit-build ctx "current-theme.el"     (gen-emacs/generate-current-theme  name resolved)))
     (spit-build ctx "ls-colors.fish"         (gen-ls/generate          name resolved))
     (spit-build ctx "foot-theme.ini"         (gen-foot/generate        name resolved))
-    (spit-build ctx "niri-colors.kdl"        (gen-niri/generate        name resolved))))
+    (spit-build ctx "niri-colors.kdl"        (gen-niri/generate        name resolved))
+    (spit-build ctx "labwc-themerc"          (gen-labwc/generate       name resolved))
+    (spit-build ctx "labwc-rc.xml"           (gen-labwc/generate-rc    name resolved))))

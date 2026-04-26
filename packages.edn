@@ -16,6 +16,7 @@
  :qutebrowser  "qutebrowser"
  :scroll       "wm/scroll"
  :niri         "wm/niri"
+ :labwc        "wm/labwc"
  :hud          "hud"
  :swaylock     "swaylock"
  :unbox        "unbox"

@@ -195,7 +195,7 @@
    (bind "$mod+button5" "Content zoom in (wheel)" "scale_content incr 0.05"
          :flags ["whole-window"]
          :hidden true)
-   (bind "$mod+f" "Fullscreen" "fullscreen toggle layout")
+   (bind "$mod+f" "Fullscreen" "fullscreen")
    (bind "$mod+Shift+f" "App fullscreen" "fullscreen toggle application")
    (bind "$mod+t" "Toggle tiling/float" "focus mode_toggle")
    (bind "$mod+Shift+t" "Float window" "floating toggle")
